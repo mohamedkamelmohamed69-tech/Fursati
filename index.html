@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>فرصتي | تسجيل الاشتراك ودخول الإدارة</title>
+  <title>فرصتي | تسجيل الاشتراك، رابط الإحالة، ودخول الإدارة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= PUBLIC GATEWAY (SHOWN FIRST WHEN LINK IS OPENED) ================= */
+    /* ================= PUBLIC GATEWAY ================= */
     #public-gateway {
       min-height: 100vh;
       display: flex;
@@ -52,8 +52,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 24px 16px 28px;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
+      gap: 16px;
     }
 
     #public-gateway.hidden {
@@ -68,6 +69,7 @@
       border-radius: 22px;
       padding: 24px 20px;
       box-shadow: var(--shadow-lg);
+      margin-bottom: 14px;
     }
 
     .brand-header {
@@ -101,7 +103,6 @@
       margin-top: 2px;
     }
 
-    /* Orange Cash Highlight Box */
     .orange-box {
       background: linear-gradient(135deg, rgba(255, 121, 0, 0.16), rgba(255, 121, 0, 0.06));
       border: 1px solid rgba(255, 121, 0, 0.45);
@@ -146,6 +147,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: opacity 0.2s, transform 0.15s;
+      white-space: nowrap;
     }
 
     .copy-btn:active {
@@ -252,9 +254,131 @@
       color: #93c5fd;
     }
 
-    /* Discrete Admin Footer Trigger at the very bottom */
+    .status-banner.warn {
+      display: block;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .ref-banner-pill {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .ref-banner-pill.active {
+      display: block;
+    }
+
+    /* Subscriber Login & Referral Portal Card */
+    .member-portal-card {
+      width: 100%;
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .portal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .portal-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .login-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .login-btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-secondary), #2563eb);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .referral-box {
+      margin-top: 14px;
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: none;
+    }
+
+    .referral-box.active {
+      display: block;
+    }
+
+    .ref-link-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #060911;
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      margin-top: 6px;
+    }
+
+    .ref-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ref-metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .ref-metric-box span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .ref-metric-box strong {
+      font-size: 16px;
+      color: #34d399;
+    }
+
+    /* Discrete Admin Footer Trigger */
     .admin-footer-trigger {
-      margin-top: 24px;
+      margin-top: 10px;
       text-align: center;
       width: 100%;
     }
@@ -503,7 +627,7 @@
 
     .sub-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       background: rgba(255, 255, 255, 0.02);
       padding: 10px 12px;
@@ -623,14 +747,17 @@
 </head>
 <body>
 
-  <!-- ================= 1. PUBLIC ENTRY SCREEN (APPEARS FIRST WHEN LINK IS OPENED) ================= -->
+  <!-- ================= 1. PUBLIC ENTRY & SUBSCRIBER REFERRAL PORTAL ================= -->
   <div id="public-gateway">
+    <!-- Registration Form Card -->
     <div class="gateway-card">
       <div class="brand-header">
         <div class="brand-logo">ف</div>
         <h1 class="brand-title">منصة فرصتي</h1>
-        <p class="brand-sub">أكمل بيانات التحويل والاشتراك لتفعيل حسابك</p>
+        <p class="brand-sub">قيمة الاشتراك 50 جنيه — عمولة إحالة 50% (25 جنيه) على كل مشترك جديد</p>
       </div>
+
+      <div id="incoming-ref-banner" class="ref-banner-pill"></div>
 
       <!-- Orange Cash Transfer Number -->
       <div class="orange-box">
@@ -657,7 +784,7 @@
             placeholder="01XXXXXXXXX"
             required
           />
-          <div class="form-hint">سيُستخدم هذا الرقم لتسجيل دخولك في كل مرة بعد موافقة الإدارة</div>
+          <div class="form-hint">سيُستخدم هذا الرقم لتسجيل دخولك وعرض رابط الإحالة الخاص بك بعد الموافقة</div>
         </div>
 
         <div class="form-group">
@@ -689,7 +816,47 @@
       <div id="public-status-banner" class="status-banner"></div>
     </div>
 
-    <!-- Discrete Admin Access at the very bottom (Hidden from normal public flow) -->
+    <!-- Subscriber Login & Personal Referral Link Card (After Admin Approval) -->
+    <div class="member-portal-card">
+      <div class="portal-title">دخول المشتركين ورابط الإحالة الخاص بك</div>
+      <div class="portal-sub">بعد موافقة الإدارة، أدخل رقم تلفونك الذي سجلت به لعرض رابط إحالتك الفوري (عمولة 50%)</div>
+
+      <div class="login-row">
+        <input
+          type="tel"
+          id="member-login-input"
+          class="form-control"
+          placeholder="أدخل رقم تلفونك للدخول"
+        />
+        <button type="button" class="login-btn" id="btn-member-login">دخول</button>
+      </div>
+
+      <div id="member-login-message" class="status-banner"></div>
+
+      <div id="member-referral-box" class="referral-box">
+        <div style="font-size: 13.5px; font-weight: 800; color: #6ee7b7;" id="member-welcome-text"></div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">
+          رابط الإحالة الخاص بك (شارك الرابط مع أي مشترك جديد):
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; margin-top: 6px;">
+          <input type="text" id="member-ref-link-output" class="ref-link-field" style="margin-top: 0;" readonly />
+          <button type="button" class="copy-btn" id="btn-copy-ref-link">نسخ الرابط</button>
+        </div>
+
+        <div class="ref-metrics">
+          <div class="ref-metric-box">
+            <span>المشتركون عبر رابطك</span>
+            <strong id="member-ref-count">0</strong>
+          </div>
+          <div class="ref-metric-box">
+            <span>أرباح الإحالة (50%)</span>
+            <strong id="member-ref-earnings">0 ج.م</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discrete Admin Access at the very bottom -->
     <div class="admin-footer-trigger">
       <button type="button" class="discrete-admin-btn" id="btn-open-admin-modal">
         دخول الإدارة
@@ -730,7 +897,7 @@
     <header class="topbar">
       <div>
         <div class="topbar-title">لوحة إدارة فرصتي (خاصة)</div>
-        <div class="topbar-sub">إشعارات المشتركين الجدد والموافقة الفورية على طلبات التحويل</div>
+        <div class="topbar-sub">إشعارات المشتركين الجدد، تفعيل روابط الإحالة، والموافقة الفورية</div>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn btn-ghost" id="btn-toggle-notifs">
@@ -791,7 +958,9 @@
 
   <script>
     const ADMIN_PIN = "5063171";
-    const STORAGE_KEY = "forsaty_gateway_admin_v2";
+    const SUBSCRIPTION_FEE = 50;
+    const REFERRAL_COMMISSION = 25; // 50% of 50 EGP
+    const STORAGE_KEY = "forsaty_gateway_admin_v3";
 
     const initialState = {
       requests: [
@@ -800,6 +969,7 @@
           name: "كريم محمود",
           loginPhone: "01204451982",
           transferFrom: "01204451982",
+          referredBy: "",
           screenshotData: "",
           screenshotName: "transfer_proof_201.jpg",
           status: "pending",
@@ -816,6 +986,10 @@
         }
       ]
     };
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/\D+/g, "").trim();
+    }
 
     function loadState() {
       try {
@@ -835,6 +1009,15 @@
     let currentScreenshotData = "";
     let currentScreenshotName = "";
 
+    // Detect incoming referral phone from URL (?ref=012xxxxxxxx)
+    const urlParams = new URLSearchParams(window.location.search);
+    const incomingReferrerPhone = normalizePhone(urlParams.get("ref"));
+    const refBannerEl = document.getElementById("incoming-ref-banner");
+    if (incomingReferrerPhone) {
+      refBannerEl.classList.add("active");
+      refBannerEl.textContent = `تم الدخول عبر رابط إحالة للمشترك رقم: ${incomingReferrerPhone} (عمولة الإحالة 50% = 25 جنيه)`;
+    }
+
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
@@ -849,6 +1032,12 @@
         item.style.opacity = "0";
         setTimeout(() => item.remove(), 250);
       }, 3400);
+    }
+
+    function buildPersonalReferralLink(phone) {
+      const cleanPhone = normalizePhone(phone);
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?ref=${encodeURIComponent(cleanPhone)}`;
     }
 
     // Copy Orange Cash Number
@@ -877,7 +1066,7 @@
       reader.readAsDataURL(file);
     });
 
-    // Public Subscriber Registration Submit -> Creates Notification + Pending Request for Admin
+    // Public Subscriber Registration Submit
     document.getElementById("subscriber-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("sub-name").value.trim();
@@ -889,6 +1078,7 @@
         name,
         loginPhone,
         transferFrom,
+        referredBy: incomingReferrerPhone || "",
         screenshotData: currentScreenshotData,
         screenshotName: currentScreenshotName || "إثبات تحويل مرفق",
         status: "pending",
@@ -896,10 +1086,11 @@
       };
 
       state.requests.unshift(newReq);
+      const refNote = incomingReferrerPhone ? ` | إحالة من: ${incomingReferrerPhone}` : "";
       state.notifications.unshift({
         id: "N-" + Date.now(),
         title: "مشترك جديد سجل بياناته!",
-        message: `${name} | دخول: ${loginPhone} | محوَّل من: ${transferFrom} — بانتظار زر الموافقة.`,
+        message: `${name} | دخول: ${loginPhone} | محوَّل من: ${transferFrom}${refNote} — بانتظار زر الموافقة.`,
         time: "الآن",
         read: false
       });
@@ -909,7 +1100,7 @@
 
       const banner = document.getElementById("public-status-banner");
       banner.className = "status-banner success";
-      banner.textContent = "تم استلام بياناتك واسكرين شوت التحويل بنجاح، وتم إرسال إشعار للإدارة للموافقة على تفعيل حسابك.";
+      banner.textContent = "تم استلام بياناتك واسكرين شوت التحويل بنجاح، وتم إرسال إشعار للإدارة للموافقة على تفعيل حسابك واستخراج رابط الإحالة الخاص بك.";
 
       e.target.reset();
       currentScreenshotData = "";
@@ -917,6 +1108,70 @@
       screenshotPreview.style.display = "none";
       screenshotPreview.src = "";
       uploadLabelText.textContent = "اضغط هنا لاختيار صورة إثبات / اسكرين شوت التحويل";
+    });
+
+    // Subscriber Login & Personal Referral Link Display
+    function showMemberReferralPortal(phoneInputValue) {
+      const clean = normalizePhone(phoneInputValue);
+      const msgEl = document.getElementById("member-login-message");
+      const refBox = document.getElementById("member-referral-box");
+
+      if (!clean) {
+        msgEl.className = "status-banner error";
+        msgEl.textContent = "من فضلك أدخل رقم التلفون المسجل به.";
+        refBox.classList.remove("active");
+        return;
+      }
+
+      const memberRecord = state.requests.find((r) => normalizePhone(r.loginPhone) === clean);
+
+      if (!memberRecord) {
+        msgEl.className = "status-banner error";
+        msgEl.textContent = "هذا الرقم غير مسجل بعد في طلبات الاشتراك.";
+        refBox.classList.remove("active");
+        return;
+      }
+
+      if (memberRecord.status !== "approved") {
+        msgEl.className = "status-banner warn";
+        msgEl.textContent = "طلب اشتراكك ما زال قيد المراجعة وبانتظار موافقة الإدارة لتفعيل رابط الإحالة الخاص بك.";
+        refBox.classList.remove("active");
+        return;
+      }
+
+      // Approved member: compute referrals brought by this phone
+      const referredSubscribers = state.requests.filter(
+        (r) => normalizePhone(r.referredBy) === clean && r.status === "approved"
+      );
+      const totalReferrals = referredSubscribers.length;
+      const totalEarnings = totalReferrals * REFERRAL_COMMISSION;
+
+      msgEl.className = "status-banner success";
+      msgEl.textContent = "تم تسجيل دخولك بنجاح — حسابك مفعّل ورابط الإحالة الخاص بك جاهز للمشاركة.";
+
+      document.getElementById("member-welcome-text").textContent = `أهلاً بك يا ${memberRecord.name} (${memberRecord.loginPhone})`;
+      document.getElementById("member-ref-link-output").value = buildPersonalReferralLink(clean);
+      document.getElementById("member-ref-count").textContent = totalReferrals;
+      document.getElementById("member-ref-earnings").textContent = `${totalEarnings.toLocaleString("ar-EG")} ج.م`;
+      refBox.classList.add("active");
+    }
+
+    document.getElementById("btn-member-login").addEventListener("click", () => {
+      showMemberReferralPortal(document.getElementById("member-login-input").value);
+    });
+
+    document.getElementById("member-login-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        showMemberReferralPortal(e.target.value);
+      }
+    });
+
+    document.getElementById("btn-copy-ref-link").addEventListener("click", () => {
+      const linkVal = document.getElementById("member-ref-link-output").value;
+      if (!linkVal) return;
+      navigator.clipboard?.writeText(linkVal).catch(() => {});
+      showToast("تم نسخ رابط الإحالة الخاص بك");
     });
 
     // Admin PIN Modal Controls (Password: 5063171 -> Opens immediately)
@@ -985,16 +1240,17 @@
       const req = state.requests.find((r) => r.id === reqId);
       if (!req) return;
       req.status = "approved";
+      const personalRefLink = buildPersonalReferralLink(req.loginPhone);
       state.notifications.unshift({
         id: "N-" + Date.now(),
-        title: "تمت الموافقة على المشترك",
-        message: `تمت الموافقة وتفعيل حساب ${req.name} (${req.loginPhone}).`,
+        title: "تمت الموافقة وتفعيل رابط الإحالة",
+        message: `تم تفعيل حساب ${req.name} (${req.loginPhone}) — رابط إحالته: ${personalRefLink}`,
         time: "الآن",
         read: false
       });
       saveState();
       renderAdminUI();
-      showToast("تمت الموافقة على اشتراك " + req.name);
+      showToast("تمت الموافقة وتفعيل رابط الإحالة لـ " + req.name);
     };
 
     window.rejectSubscriber = function(reqId) {
@@ -1025,7 +1281,7 @@
         state.notifications.unshift({
           id: "N-" + Date.now(),
           title: "موافقة جماعية",
-          message: `تمت الموافقة على ${approvedCount} مشترك جديد.`,
+          message: `تمت الموافقة على ${approvedCount} مشترك جديد وتفعيل روابط إحالتهم.`,
           time: "الآن",
           read: false
         });
@@ -1089,6 +1345,8 @@
               ? `<img src="${req.screenshotData}" class="proof-thumb" alt="اسكرين شوت التحويل" onclick="window.open(this.src, '_blank')" />`
               : `<div style="font-size:12.5px; color:#94a3b8;">${req.screenshotName || "مرفق مسبق"}</div>`;
 
+            const refLinkText = buildPersonalReferralLink(req.loginPhone);
+
             return `
               <div class="sub-card ${isPending ? "pending" : ""}">
                 <div class="sub-top">
@@ -1109,9 +1367,17 @@
                     <strong>${req.transferFrom}</strong>
                   </div>
                   <div>
+                    <span>رقم المُحيل (إن وجد)</span>
+                    <strong>${req.referredBy ? req.referredBy : "تسجيل مباشر"}</strong>
+                  </div>
+                  <div>
                     <span>اسكرين شوت التحويل</span>
                     <div style="margin-top:4px;">${proofBlock}</div>
                   </div>
+                </div>
+
+                <div style="font-size:12px; color:#cbd5e1; background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:8px; direction:ltr; text-align:left;">
+                  Referral Link: <strong>${refLinkText}</strong>
                 </div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -1119,7 +1385,7 @@
                     isPending
                       ? `
                         <button type="button" class="btn btn-approve" onclick="approveSubscriber('${req.id}')">
-                          ✓ موافقة
+                          ✓ موافقة وتفعيل رابط الإحالة
                         </button>
                         <button type="button" class="btn btn-reject" onclick="rejectSubscriber('${req.id}')">
                           ✕ رفض
