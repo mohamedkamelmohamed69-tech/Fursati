@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة فرصتي — وظائف وشراكة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1a56db;
+      --primary-dark: #103a9e;
+      --accent: #ff7900;
+      --accent-soft: #fff3e6;
+      --success: #0e9f6e;
+      --success-soft: #def7ec;
+      --danger: #e02424;
+      --danger-soft: #fde8e8;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Badges */
+    button, .btn {
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-success { background: var(--success-soft); color: var(--success); }
+    .pill-warning { background: var(--warning-soft); color: var(--warning); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-info { background: #e1effe; color: var(--primary); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Form Controls */
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    /* Paywall Box */
+    .orange-box {
+      background: var(--accent-soft);
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .orange-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #c2410c;
+      letter-spacing: 1px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Job Card */
+    .job-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      transition: 0.15s ease;
+    }
+
+    .job-card:hover {
+      border-color: var(--primary);
+    }
+
+    .job-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 800;
+      color: #374151;
+    }
+
+    /* Messages */
+    .msg-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .msg-reply {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #eef4ff;
+      border-right: 3px solid var(--primary);
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex !important;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+    }
+
+    /* Admin Notification Center & Alert Banner */
+    .admin-notif-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
+    }
+    .notif-bell-btn {
+      position: relative;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .notif-badge-count {
+      background: #e02424;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    .pending-request-card {
+      background: #fff;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" style="cursor: pointer; user-select: none;">
+        <span>منصة فرصتي</span>
+        <span class="brand-badge">وظائف + عمولة 50%</span>
+      </div>
+      <div class="header-actions" id="headerActions"><button id="topDownloadPlatformBtn" type="button" class="btn btn-accent btn-sm">⬇ تحميل المنصة</button></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Paywall / Subscription Gate -->
+    <section id="paywallSection" class="card">
+      <div style="text-align:center; max-width:640px; margin:0 auto;">
+        <span class="pill pill-warning">اشتراك شهري • 30 يوماً</span>
+        <h1 style="font-size:1.55rem; font-weight:800; margin:8px 0;">
+          فعّل اشتراكك الشهري بـ <span id="paywallPriceLabel">50</span> جنيه للوصول للوظائف ونظام الإحالة
+        </h1>
+        <p style="color:var(--muted); font-size:0.93rem;">
+          ادفع قيمة الاشتراك الشهري عبر محفظة أورنج كاش، وبعد تأكيد الإدارة يفتح لك محتوى الوظائف بالكامل، وتحصل على <strong>عمولة 50% (25 جنيه)</strong> عن كل مشترك جديد يسجل عن طريقك ويجدد شهرياً.
+        </p>
+
+        <div class="orange-box">
+          <div style="font-size:0.86rem; font-weight:700; color:#9a3412; margin-bottom:4px;">
+            رقم التحويل الرسمي (أورنج كاش)
+          </div>
+          <div class="orange-num" id="displayOrangeNumber">01280165308</div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="copyOrangeNumber()">
+              نسخ رقم أورنج كاش
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pendingNotice" class="card hidden" style="background:#fffbeb; border-color:#f59e0b; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="color:#92400e;">طلبك قيد المراجعة الآن</strong>
+            <p id="pendingDetails" style="font-size:0.88rem; color:#78350f; margin-top:4px;"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentUserSession()">
+            تغيير الحساب / خروج
+          </button>
+        </div>
+      </div>
+
+      <div style="max-width:640px; margin:12px auto 0; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px 14px;">
+        <div style="font-weight:800; font-size:0.9rem; color:#166534; margin-bottom:6px;">
+          لديك اشتراك مفعّل بالفعل؟ افتح ملفك الشخصي فوراً
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="tel" id="existingMemberPhoneInput" placeholder="أدخل رقم موبايل المشترك" style="flex:1; min-width:190px; background:#fff;">
+          <button type="button" class="btn btn-success btn-sm" onclick="openExistingMemberProfile()">فتح ملف المشترك</button>
+        </div>
+      </div>
+
+      <form id="subscriptionForm" onsubmit="handleSubscriptionSubmit(event)" style="max-width:640px; margin:16px auto 0;">
+        <div class="grid-2">
+          <div class="field">
+            <label for="subName">الاسم الكامل</label>
+            <input type="text" id="subName" required="" placeholder="مثال: محمود حسن">
+          </div>
+          <div class="field">
+            <label for="subPhone">رقم الموبايل (حساب الدخول)</label>
+            <input type="tel" id="subPhone" required="" placeholder="010xxxxxxxx">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="subSenderPhone">الرقم الذي تم التحويل منه</label>
+            <input type="tel" id="subSenderPhone" required="" placeholder="012xxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="subRefCode">كود إحالة صديق (اختياري)</label>
+            <input type="text" id="subRefCode" placeholder="مثال: REF1001">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subTxNote">رقم العملية أو ملاحظة التحويل</label>
+          <input type="text" id="subTxNote" required="" placeholder="مثال: تم تحويل 50 جنيه الساعة 5 مساءً">
+        </div>
+
+        <div class="field">
+          <label for="subScreenshotInput">إرفاق سكرين شوت التحويل (صورة إثبات الدفع)</label>
+          <input type="file" id="subScreenshotInput" accept="image/*" required="" onchange="handleScreenshotFileChange(event)">
+          <div id="subScreenshotPreviewWrap" class="hidden" style="margin-top:8px; border:1px solid var(--border); border-radius:10px; padding:10px; background:#f9fafb; text-align:center;">
+            <img id="subScreenshotPreviewImg" src="" alt="معاينة سكرين شوت التحويل" style="max-width:100%; max-height:220px; border-radius:8px; object-fit:contain;">
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearScreenshotInput()">إزالة الصورة</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+          إرسال طلب تفعيل الاشتراك الشهري
+        </button>
+      </form>
+
+      <div id="audienceMobileDownloadBox" style="max-width:640px; margin:16px auto 0; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-weight:800; font-size:0.95rem; color:#0f172a; margin-bottom:4px;">
+            حفظ نسخة من ملف المنصة على الموبايل
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+            اضغط الزر لتحميل نسخة ملف المنصة (.html) مباشرة إلى ذاكرة هاتفك والاحتفاظ بها.
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; padding:11px;" onclick="downloadPlatformHtmlFile()">
+            تحميل ملف المنصة على الموبايل
+          </button>
+        </div><div id="standaloneAdminAccessBox" style="max-width:640px; margin:20px auto 0; background:#eff6ff; border:1.5px solid #bfdbfe; border-radius:14px; padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <span class="pill pill-info">بند مستقل</span>
+            <h3 style="font-weight:800; font-size:1.05rem; margin-top:4px; color:#1e3a8a;">دخول الإدارة</h3>
+          </div>
+          <span style="font-size:0.8rem; color:#3b82f6; font-weight:700;">مخصص للإدارة فقط</span>
+        </div>
+        <form id="standaloneAdminForm" onsubmit="handleStandaloneAdminLogin(event)">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="standaloneAdminPass">كلمة دخول الإدارة</label>
+            <input type="password" id="standaloneAdminPass" required="" placeholder="أدخل كلمة دخول الإدارة" style="background:#fff;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" onclick="handleStandaloneAdminLogin(event)">دخول الإدارة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Member Workspace -->
+    <section id="memberSection" class="hidden">
+      <div class="card" style="background:linear-gradient(135deg,#1a56db 0%,#103a9e 100%); color:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:0.85rem; opacity:0.9;">مرحباً بك في منصة فرصتي</div>
+            <h2 id="memberGreeting" style="font-size:1.35rem; font-weight:800;"></h2>
+            <div id="memberExpiryInfo" style="font-size:0.86rem; margin-top:4px; opacity:0.95;"></div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:0.8rem; opacity:0.85;">كود الإحالة الخاص بك</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+              <strong id="memberRefCode" style="background:rgba(255,255,255,0.18); padding:5px 12px; border-radius:8px; font-size:1rem;"></strong>
+              <button type="button" class="btn btn-accent btn-sm" onclick="copyMyRefCode()">نسخ الكود</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="memberProfileCard" style="border-right:4px solid var(--success);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="pill pill-success">ملف المشترك مفتوح مجاناً حتى التجديد</span>
+            <h3 style="font-weight:800; font-size:1.1rem; margin-top:6px;">بيانات حسابك وملفك الشخصي</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:2px;">
+              اشتراكك مفعّل بالكامل بدون أي رسوم إضافية حتى موعد التجديد القادم.
+            </p>
+          </div>
+          <div style="text-align:left; font-size:0.86rem;">
+            <div>رقم الحساب: <strong id="profilePhoneVal"></strong></div>
+            <div>كود الإحالة: <strong id="profileRefVal" style="color:var(--primary);"></strong></div>
+            <div>رصيد الأرباح: <strong id="profileBalanceVal" style="color:var(--success);"></strong></div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="stat-box" style="padding:10px 12px;">
+            <div class="stat-label">حالة الاشتراك</div>
+            <div id="profileStatusVal" style="font-weight:800; color:var(--success); margin-top:2px;">نشط ومفتوح</div>
+          </div>
+          <div class="stat-box" style="padding:10px 12px;">
+            <div class="stat-label">تاريخ التفعيل</div>
+            <div id="profileActivatedVal" style="font-weight:800; margin-top:2px;"></div>
+          </div>
+          <div class="stat-box" style="padding:10px 12px;">
+            <div class="stat-label">موعد التجديد القادم</div>
+            <div id="profileRenewalVal" style="font-weight:800; color:#c2410c; margin-top:2px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabBtnJobs" onclick="switchMemberTab('jobs')">الوظائف المتاحة</button>
+        <button type="button" class="tab-btn" id="tabBtnWallet" onclick="switchMemberTab('wallet')">المحفظة والسحب</button>
+        <button type="button" class="tab-btn" id="tabBtnSupport" onclick="switchMemberTab('support')">الدعم والرسائل</button>
+      </div>
+
+      <!-- Jobs Tab -->
+      <div id="memberTabJobs">
+        <div class="card">
+          <div class="grid-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="jobSearchInput">بحث في الوظائف</label>
+              <input type="text" id="jobSearchInput" oninput="renderJobsList()" placeholder="اكتب مسمى وظيفي أو شركة...">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="jobCategoryFilter">التخصص</label>
+              <select id="jobCategoryFilter" onchange="renderJobsList()">
+                <option value="ALL">كل التخصصات</option>
+                <option value="خدمة عملاء">خدمة عملاء</option>
+                <option value="مبيعات">مبيعات</option>
+                <option value="توصيل وسائقين">توصيل وسائقين</option>
+                <option value="عمل عن بُعد">عمل عن بُعد</option>
+                <option value="إدارة وحسابات">إدارة وحسابات</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="jobCityFilter">المحافظة</label>
+              <select id="jobCityFilter" onchange="renderJobsList()">
+                <option value="ALL">كل المحافظات</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="عن بُعد">عن بُعد</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="jobsFeedContainer" class="grid-2"></div>
+      </div>
+
+      <!-- Wallet Tab -->
+      <div id="memberTabWallet" class="hidden">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">الرصيد المتاح للسحب</div>
+            <div class="stat-value" id="walletBalanceVal" style="color:var(--success);">0 جنيه</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">المشتركون عن طريقك</div>
+            <div class="stat-value" id="walletRefsCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">عمولة كل مشترك نشط</div>
+            <div class="stat-value" style="color:var(--primary);">25 جنيه</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:12px;">طلب سحب الأرباح</h3>
+            <form id="withdrawForm" onsubmit="handleWithdrawSubmit(event)">
+              <div class="field">
+                <label for="withdrawMethod">وسيلة التحويل</label>
+                <select id="withdrawMethod" required="">
+                  <option value="أورنج كاش">أورنج كاش</option>
+                  <option value="فودافون كاش">فودافون كاش</option>
+                  <option value="اتصالات كاش">اتصالات كاش</option>
+                  <option value="وي كاش">وي كاش</option>
+                  <option value="InstaPay">InstaPay</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="withdrawWalletNum">رقم المحفظة أو عنوان InstaPay</label>
+                <input type="text" id="withdrawWalletNum" required="" placeholder="01xxxxxxxxx أو اسم الحساب">
+              </div>
+              <div class="field">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <label for="withdrawAmount" style="margin-bottom:0;">المبلغ المطلوب (جنيه)</label>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="fillMaxWithdraw()">سحب كامل الرصيد</button>
+                </div>
+                <input type="number" id="withdrawAmount" min="1" step="1" required="" style="margin-top:5px;">
+              </div>
+              <button type="submit" class="btn btn-success" style="width:100%;">إرسال طلب السحب</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:12px;">سجل طلبات السحب</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المبلغ</th>
+                    <th>الوسيلة / الرقم</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="memberWithdrawHistory"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Tab -->
+      <div id="memberTabSupport" class="hidden">
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:10px;">إرسال رسالة للإدارة</h3>
+          <form id="memberMsgForm" onsubmit="handleMemberMessageSubmit(event)">
+            <div class="field">
+              <textarea id="memberMsgText" required="" placeholder="اكتب استفسارك أو رسالتك لفريق الإدارة..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:12px;">محادثات الدعم الخاصة بك</h3>
+          <div id="memberMessagesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminSection" class="hidden">
+      <div id="adminLiveNotificationsBox" class="hidden"></div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="pill pill-info" id="adminRoleBadge">لوحة الإدارة</span>
+            <h2 id="adminTitle" style="font-size:1.3rem; font-weight:800; margin-top:4px;">إدارة المنصة</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="simulateMonthPass()">
+              محاكاة مرور 30 يوماً (اختبار الانتهاء)
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">
+              خروج من الإدارة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="stat-box">
+          <div class="stat-label">المشتركون النشطون</div>
+          <div class="stat-value" id="admStatActive" style="color:var(--success);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">طلبات اشتراك معلقة</div>
+          <div class="stat-value" id="admStatPending" style="color:var(--warning);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">طلبات سحب قيد التنفيذ</div>
+          <div class="stat-value" id="admStatWithdraws" style="color:var(--primary);">0</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="adminTabsBar"></div>
+
+      <!-- Admin Tab: Jobs -->
+      <div id="adminTabJobs" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:10px;">نشر إعلان وظيفة جديد</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyJobTemplate('cs')">قالب: خدمة عملاء</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyJobTemplate('sales')">قالب: مبيعات</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyJobTemplate('remote')">قالب: عمل عن بُعد</button>
+            </div>
+
+            <div class="field">
+              <label for="quickPasteInput">لصق سريع لنص إعلان جاهز (اختياري)</label>
+              <textarea id="quickPasteInput" placeholder="الصق نص الإعلان هنا ثم اضغط استخراج..." style="min-height:65px;"></textarea>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="parseQuickPaste()">
+                تعبئة الحقول من النص
+              </button>
+            </div>
+
+            <form id="addJobForm" onsubmit="handleAddJob(event)">
+              <div class="field">
+                <label for="jobTitleInput">المسمى الوظيفي</label>
+                <input type="text" id="jobTitleInput" required="" placeholder="مثال: ممثل خدمة عملاء من المنزل">
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="jobCompanyInput">الجهة / الشركة</label>
+                  <input type="text" id="jobCompanyInput" required="" placeholder="مثال: شركة دلتا للخدمات">
+                </div>
+                <div class="field">
+                  <label for="jobSalaryInput">الراتب / الحوافز</label>
+                  <input type="text" id="jobSalaryInput" required="" placeholder="مثال: 7500 - 9500 جنيه">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="jobCategoryInput">التخصص</label>
+                  <select id="jobCategoryInput">
+                    <option value="خدمة عملاء">خدمة عملاء</option>
+                    <option value="مبيعات">مبيعات</option>
+                    <option value="توصيل وسائقين">توصيل وسائقين</option>
+                    <option value="عمل عن بُعد">عمل عن بُعد</option>
+                    <option value="إدارة وحسابات">إدارة وحسابات</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="jobCityInput">المحافظة</label>
+                  <select id="jobCityInput">
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="عن بُعد">عن بُعد</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="jobContactInput">رقم التقديم / واتساب</label>
+                <input type="text" id="jobContactInput" required="" placeholder="01xxxxxxxxx">
+              </div>
+              <div class="field">
+                <label for="jobDescInput">تفاصيل الوظيفة والشروط</label>
+                <textarea id="jobDescInput" required="" placeholder="اكتب مواعيد العمل والشروط الأساسية..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">نشر الوظيفة على المنصة</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:10px;">إدارة الوظائف المنشورة</h3>
+            <div id="adminJobsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Members & Withdrawals -->
+      <div id="adminTabMembers" class="hidden">
+        <div class="card" style="background:#f0fdf4; border:1.5px solid #86efac;">
+          <div style="margin-bottom:10px;">
+            <span class="pill pill-success">تفعيل فوري من الإدارة</span>
+            <h3 style="font-weight:800; font-size:1.05rem; margin-top:4px; color:#14532d;">تسجيل وتفعيل مشترك يدوياً</h3>
+            <p style="font-size:0.82rem; color:#166534;">إذا حوّل لك شخص على محفظتك مباشرة، أضف بياناته هنا ليتم تفعيل حسابه فوراً لمدة 30 يوماً.</p>
+          </div>
+          <form id="adminQuickAddMemberForm" onsubmit="handleAdminQuickAddMember(event)">
+            <div class="grid-3">
+              <div class="field" style="margin-bottom:0;">
+                <label for="admQuickName">اسم المشترك</label>
+                <input type="text" id="admQuickName" required="" placeholder="مثال: أحمد محمد" style="background:#fff;">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="admQuickPhone">رقم موبايل المشترك</label>
+                <input type="tel" id="admQuickPhone" required="" placeholder="010xxxxxxxx" style="background:#fff;">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="admQuickRef">كود إحالة الداعي (اختياري)</label>
+                <input type="text" id="admQuickRef" placeholder="مثال: REF1001" style="background:#fff;">
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <button type="submit" class="btn btn-success">تسجيل وتفعيل الاشتراك 30 يوم فوراً</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:12px;">طلبات الاشتراك وتجديد الاشتراكات الشهرية</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المشترك</th>
+                  <th>بيانات التحويل</th>
+                  <th>الإحالة</th>
+                  <th>الصلاحية (30 يوم)</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminMembersTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:12px;">طلبات سحب الأرباح للمشتركين</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المشترك</th>
+                  <th>المبلغ</th>
+                  <th>المحفظة</th>
+                  <th>الحالة</th>
+                  <th>إجراءات التحويل</th>
+                </tr>
+              </thead>
+              <tbody id="adminWithdrawTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Messages -->
+      <div id="adminTabMessages" class="hidden">
+        <div class="card">
+          <h3 style="font-weight:800; margin-bottom:12px;">رسائل واستفسارات المشتركين</h3>
+          <div id="adminMessagesList"></div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Settings & Team (Super Admin Only) -->
+      <div id="adminTabSettings" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:12px;">إعدادات التحويل والاشتراك</h3>
+            <form id="settingsForm" onsubmit="handleSaveSettings(event)">
+              <div class="field">
+                <label for="cfgOrangeNumber">رقم أورنج كاش لاستقبال الاشتراكات</label>
+                <input type="text" id="cfgOrangeNumber" required="">
+              </div>
+              <div class="field">
+                <label for="cfgSubPrice">قيمة الاشتراك الشهري (جنيه)</label>
+                <input type="number" id="cfgSubPrice" min="10" required="">
+              </div>
+              <div class="field">
+                <label for="cfgActiveBoost">رصيد إضافي لعداد المشتركين النشطين (لإظهار 500 عند وجود مشترك واحد ضع 499)</label>
+                <input type="number" id="cfgActiveBoost" min="0" step="1">
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:800; margin-bottom:12px;">تعيين فريق الأدمن والصلاحيات</h3>
+            <form id="addSubAdminForm" onsubmit="handleAddSubAdmin(event)">
+              <div class="field">
+                <label for="subAdminName">اسم الأدمن</label>
+                <input type="text" id="subAdminName" required="" placeholder="مثال: أحمد علي">
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="subAdminPhone">رقم الموبايل (دخول الأدمن)</label>
+                  <input type="tel" id="subAdminPhone" required="" placeholder="01xxxxxxxxx">
+                </div>
+                <div class="field">
+                  <label for="subAdminPass">كلمة مرور الأدمن</label>
+                  <input type="text" id="subAdminPass" required="" placeholder="مثال: 7788">
+                </div>
+              </div>
+              <div class="field">
+                <label>الصلاحيات الممنوحة:</label>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="permJobs" checked="">
+                  <label for="permJobs" style="margin-bottom:0; font-weight:600;">إدارة الوظائف والإعلانات</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="permMembers" checked="">
+                  <label for="permMembers" style="margin-bottom:0; font-weight:600;">متابعة المشتركين وتفعيل الاشتراكات والسحب</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="permMessages" checked="">
+                  <label for="permMessages" style="margin-bottom:0; font-weight:600;">إدارة الرسائل والدعم</label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width:100%;">إضافة الأدمن</button>
+            </form>
+
+            <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);">
+            <h4 style="font-weight:800; margin-bottom:8px; font-size:0.92rem;">الأدمن المعينون حالياً</h4>
+            <div id="subAdminsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800; font-size:1.15rem;">تسجيل دخول الإدارة</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminLoginModal()">إغلاق</button>
+      </div>
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label for="adminLoginPhone">رقم الموبايل (اتركه فارغاً لحساب المدير العام)</label>
+          <input type="tel" id="adminLoginPhone" placeholder="اختياري — لحساب أدمن فرعي">
+        </div>
+        <div class="field">
+          <label for="adminLoginPass">كلمة المرور</label>
+          <input type="password" id="adminLoginPass" required="" placeholder="أدخل كلمة المرور">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">دخول لوحة التحكم</button>
+      </form>
+    </div>
+  </div>
+
+    <footer style="max-width:1080px; margin:24px auto 16px; padding:0 16px; display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--muted);"><button id="saveHtmlFileBtn" type="button" style="background: rgb(26, 86, 219); color: rgb(255, 255, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 8px; padding: 5px 10px; font-family: Cairo, sans-serif; font-size: 0.75rem; font-weight: 700; cursor: pointer;">حفظ نسخة الملف (.html)</button>
+    <span>منصة فرصتي © 2026</span>
+    <span onclick="openAdminLoginModal()" title="دخول" style="opacity:0.25; cursor:pointer; user-select:none;">•</span>
+  </footer>
+  <div id="toast" class="toast">تم بدء تحميل ملف المنصة على الموبايل</div>
+
+  <script>
+    const STORAGE_KEY = 'fursati_platform_v1';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const SUB_DAYS = 30;
+    const COMMISSION_AMOUNT = 25; // 50% of 50 EGP
+
+    function getDefaultState() {
+      const now = Date.now();
+      return {
+        settings: {
+          orangeNumber: '01280165308',
+          subPrice: 50,
+          adminPassword: '5063171',
+          activeMembersBoost: 499
+        },
+        subAdmins: [],
+        activeAdminSession: null, // null or { type: 'super' } or { type: 'sub', id: '...' }
+        currentUserPhone: null,
+        activeMemberTab: 'jobs',
+        activeAdminTab: 'jobs',
+        members: [
+          {
+            id: 'MEM-1001',
+            name: 'كريم عبد الله',
+            phone: '01011223344',
+            senderPhone: '01011223344',
+            txNote: 'تحويل اشتراك تجريبي',
+            refCode: 'REF1001',
+            referredBy: null,
+            balance: 50,
+            status: 'active', // 'pending' | 'active' | 'expired'
+            activatedAt: now - 5 * DAY_MS,
+            expiresAt: now + 25 * DAY_MS,
+            commissionPaid: true
+          }
+        ],
+        jobs: [
+          {
+            id: 'JOB-1',
+            title: 'ممثل خدمة عملاء (حضوري أو من المنزل)',
+            company: 'مجموعة النيل للخدمات',
+            salary: '7,000 - 9,000 جنيه',
+            category: 'خدمة عملاء',
+            city: 'القاهرة',
+            contact: '01005551234',
+            description: 'مطلوب موظفين خدمة عملاء للرد على استفسارات العملاء هاتفياً وواتساب، تأمينات اجتماعية وحوافز شهرية.'
+          },
+          {
+            id: 'JOB-2',
+            title: 'أخصائي مبيعات وتسويق عقاري',
+            company: 'دار العمران للاستثمار',
+            salary: '6,000 جنيه ثابت + عمولات',
+            category: 'مبيعات',
+            city: 'الإسكندرية',
+            contact: '01224449876',
+            description: 'متابعة العملاء وتحديد المعاينات، خبرة أو بدون خبرة مع تدريب مدفوع.'
+          },
+          {
+            id: 'JOB-3',
+            title: 'مدخل بيانات ومراجع محتوى عن بُعد',
+            company: 'منصة أفق الرقمية',
+            salary: '5,500 - 7,500 جنيه',
+            category: 'عمل عن بُعد',
+            city: 'عن بُعد',
+            contact: '01119998877',
+            description: 'عمل مرن من المنزل عبر الإنترنت، التزام بالمواعيد ودقة في إدخال البيانات.'
+          },
+          {"id": "JOB-101", "title": "ممثل خدمة عملاء شات وواتساب (من المنزل)", "company": "مجموعة دلتا للخدمات الرقمية", "salary": "7,500 - 9,500 جنيه", "category": "خدمة عملاء", "city": "عن بُعد", "contact": "01023456701", "description": "الرد على استفسارات العملاء عبر الواتساب والشات وحل المشكلات البسيطة. متاح شيفتات صباحية ومسائية مع حوافز شهرية."},
+          {"id": "JOB-102", "title": "أخصائي مبيعات وتواصل مع العملاء", "company": "شركة الأفق للتجارة والتوزيع", "salary": "6,500 جنيه ثابت + عمولات", "category": "مبيعات", "city": "الإسكندرية", "contact": "01223456702", "description": "متابعة العملاء الحاليين وعرض المنتجات الجديدة وتحقيق أهداف البيع الشهرية. تدريب مدفوع من اليوم الأول."},
+          {"id": "JOB-103", "title": "سائق توصيل طلبات (موتوسيكل / سيارة)", "company": "سريع إكسبريس للّوجيستيات", "salary": "8,000 - 11,500 جنيه + بدل بنزين", "category": "توصيل وسائقين", "city": "الإسكندرية", "contact": "01123456703", "description": "توصيل الطلبات داخل مناطق الإسكندرية بدقة وسرعة. يُشترط رخصة قيادة سارية والتزام بالمواعيد."},
+          {"id": "JOB-104", "title": "محاسب مالي ومراجع حسابات مبتدئ", "company": "مكتب المحاسبة والمراجعة المتكاملة", "salary": "8,500 - 11,000 جنيه", "category": "إدارة وحسابات", "city": "القاهرة", "contact": "01023456704", "description": "تسجيل القيود اليومية ومراجعة الفواتير وإعداد التقارير الشهرية على Excel. يفضل خريجو التجارة وإدارة الأعمال."},
+          {"id": "JOB-105", "title": "خدمة عملاء ومبيعات هاتفية (فترة مسائية)", "company": "تلي سيرف مصر", "salary": "7,000 - 9,000 جنيه", "category": "خدمة عملاء", "city": "الجيزة", "contact": "01523456705", "description": "استقبال مكالمات العملاء وتوضيح تفاصيل العروض والخدمات من الساعة 4 عصراً حتى 12 منتصف الليل."},
+          {"id": "JOB-106", "title": "منسق مبيعات أونلاين ومتابعة طلبات", "company": "براند كابيتال للملابس الجاهزة", "salary": "6,000 - 8,000 جنيه + عمولة", "category": "مبيعات", "city": "الإسكندرية", "contact": "01223456706", "description": "تأكيد طلبات العملاء أونلاين وتنسيق الشحن ومتابعة التسليم مع شركات الشحن يومياً."},
+          {"id": "JOB-107", "title": "كاتب ومراجع محتوى تسويقي عن بُعد", "company": "وكالة رؤية لصناعة المحتوى", "salary": "6,500 - 8,500 جنيه", "category": "عمل عن بُعد", "city": "عن بُعد", "contact": "01023456707", "description": "كتابة وصياغة نصوص إعلانية ومنشورات جذابة باللغة العربية ومراجعة جودتها قبل النشر."},
+          {"id": "JOB-108", "title": "مسؤول إداري وموارد بشرية (HR Admin)", "company": "مجموعة البنيان الهندسية", "salary": "9,000 - 12,000 جنيه", "category": "إدارة وحسابات", "city": "القاهرة", "contact": "01123456708", "description": "متابعة ملفات الموظفين والحضور والانصراف وتنسيق المقابلات وإعداد التقارير الإدارية."},
+          {"id": "JOB-109", "title": "كابتن توصيل طلبات مطاعم ومتاجر", "company": "وصلني للتوصيل السريع", "salary": "7,500 - 10,500 جنيه", "category": "توصيل وسائقين", "city": "الجيزة", "contact": "01223456709", "description": "استلام الطلبات من المطاعم والمتاجر وتسليمها للعملاء في الجيزة والدقي والمهندسين."},
+          {"id": "JOB-110", "title": "مختص خدمة عملاء وتجربة مستخدم أونلاين", "company": "منصة سوقي الرقمي", "salary": "7,500 - 9,500 جنيه", "category": "خدمة عملاء", "city": "عن بُعد", "contact": "01023456710", "description": "متابعة شكاوى واقتراحات المستخدمين وتقديم حلول سريعة لضمان أعلى مستوى رضا للعملاء."},
+          {"id": "JOB-111", "title": "أخصائي مبيعات B2B وتطوير أعمال", "company": "شركة النخبة للحلول التجارية", "salary": "8,000 جنيه + عمولات مفتوحة", "category": "مبيعات", "city": "القاهرة", "contact": "01123456711", "description": "التواصل مع الشركات والأنشطة التجارية لعرض الخدمات والاتفاق على عقود التوريد."},
+          {"id": "JOB-112", "title": "مساعد إداري ومدخل بيانات (دوام كامل)", "company": "شركة الريادة للخدمات اللوجيستية", "salary": "6,000 - 7,500 جنيه", "category": "إدارة وحسابات", "city": "الإسكندرية", "contact": "01523456712", "description": "إدخال البيانات وتنظيم الملفات اليومية وإعداد كشوف المتابعة بدقة عالية."}
+        ],
+        withdrawals: [],
+        messages: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = getDefaultState();
+          saveState(initial);
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          activeAdminSession: null,
+          settings: { ...def.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState(nextState = state) {
+      state = nextState;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      const d = new Date(ts);
+      return d.toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+
+    function syncExpirations() {
+      const now = Date.now();
+      let changed = false;
+      state.members.forEach(m => {
+        if (m.status === 'active' && m.expiresAt && now >= m.expiresAt) {
+          m.status = 'expired';
+          changed = true;
+        }
+      });
+      if (changed) saveState();
+    }
+
+    function getCurrentMember() {
+      if (!state.currentUserPhone) return null;
+      return state.members.find(m => m.phone === state.currentUserPhone) || null;
+    }
+
+    function getActiveAdminInfo() {
+      if (!state.activeAdminSession) return null;
+      if (state.activeAdminSession.type === 'super') {
+        return {
+          name: 'المدير العام',
+          isSuper: true,
+          perms: { jobs: true, members: true, messages: true, settings: true }
+        };
+      }
+      const sub = state.subAdmins.find(a => a.id === state.activeAdminSession.id);
+      if (!sub) return null;
+      return {
+        name: sub.name,
+        isSuper: false,
+        perms: { ...sub.perms, settings: false }
+      };
+    }
+
+    function copyText(txt, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ ' + label));
+      } else {
+        const temp = document.createElement('input');
+        temp.value = txt;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('تم نسخ ' + label);
+      }
+    }
+
+    function copyOrangeNumber() {
+      copyText(state.settings.orangeNumber, 'رقم أورنج كاش');
+    }
+
+    function copyMyRefCode() {
+      const mem = getCurrentMember();
+      if (mem) copyText(mem.refCode, 'كود الإحالة');
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('show');
+      setTimeout(() => {
+        const passInput = document.getElementById('adminLoginPass');
+        if (passInput) passInput.focus();
+      }, 60);
+    }
+
+    let __brandTapCount = 0;
+    let __brandTapTimer = null;
+    window.__showTopAdminBtn = false;
+
+    function revealTopAdminAccess(openModalNow = true) {
+      window.__showTopAdminBtn = true;
+  
+    // === نظام الإشعارات الفورية وأزرار الموافقة والرفض للإدارة ===
+    let __lastKnownPendingIds = new Set(
+      (state.members || []).filter(m => m.status === 'pending').map(m => m.phone)
+    );
+
+    function playAdminNotificationSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function requestBrowserNotifPermission() {
+      if (!('Notification' in window)) {
+        showToast('المتصفح لا يدعم إشعارات النظام الخارجية، ستظهر الإشعارات داخل المنصة');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          showToast('تم تفعيل تنبيهات الموبايل والمتصفح بنجاح');
+          playAdminNotificationSound();
+          renderApp();
+        } else {
+          showToast('تم رفض إذن إشعارات المتصفح — ستظهر الإشعارات داخل المنصة مباشرة');
+        }
+      });
+    }
+
+    function triggerNewSubscriptionAlert(member) {
+      playAdminNotificationSound();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('طلب اشتراك جديد في منصة فرصتي 🔔', {
+            body: `المشترك: ${member.name} (${member.phone}) — بانتظار موافقتك وتفعيل الحساب`,
+            tag: 'fursati-pending-' + member.phone
+          });
+        } catch (e) {}
+      }
+    }
+
+    function checkForNewPendingRequests(notifyIfNew = true) {
+      const pendingList = (state.members || []).filter(m => m.status === 'pending');
+      const currentIds = new Set(pendingList.map(m => m.phone));
+      if (notifyIfNew) {
+        pendingList.forEach(m => {
+          if (!__lastKnownPendingIds.has(m.phone)) {
+            triggerNewSubscriptionAlert(m);
+            showToast('🔔 إشعار جديد: طلب اشتراك من ' + m.name + ' (' + m.phone + ')');
+          }
+        });
+      }
+      __lastKnownPendingIds = currentIds;
+    }
+
+    function goToPendingRequestsTab() {
+      state.activeAdminTab = 'members';
+      saveState();
+      renderApp();
+      const tbl = document.getElementById('adminMembersTable');
+      if (tbl) {
+        tbl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function handleAdminQuickAddMember(e) {
+      e.preventDefault();
+      const name = document.getElementById('admQuickName').value.trim();
+      const phone = normalizeDigitsAndSpaces(document.getElementById('admQuickPhone').value);
+      const refCodeInput = document.getElementById('admQuickRef').value.trim().toUpperCase();
+
+      if (!name || !phone) {
+        showToast('أدخل اسم ورقم موبايل المشترك');
+        return;
+      }
+
+      let referrerPhone = null;
+      if (refCodeInput) {
+        const refOwner = state.members.find(m => m.refCode.toUpperCase() === refCodeInput);
+        if (refOwner && refOwner.phone !== phone) {
+          referrerPhone = refOwner.phone;
+        }
+      }
+
+      const now = Date.now();
+      const existingIdx = state.members.findIndex(m => m.phone === phone);
+      if (existingIdx >= 0) {
+        const prev = state.members[existingIdx];
+        state.members[existingIdx] = {
+          ...prev,
+          name,
+          referredBy: prev.referredBy || referrerPhone,
+          status: 'active',
+          activatedAt: now,
+          expiresAt: now + SUB_DAYS * DAY_MS
+        };
+        if (!state.members[existingIdx].commissionPaid && state.members[existingIdx].referredBy) {
+          const inviter = state.members.find(m => m.phone === state.members[existingIdx].referredBy);
+          if (inviter) {
+            inviter.balance = (Number(inviter.balance) || 0) + COMMISSION_AMOUNT;
+            state.members[existingIdx].commissionPaid = true;
+          }
+        }
+      } else {
+        const newMember = {
+          id: 'MEM-' + Math.floor(1000 + Math.random() * 9000),
+          name,
+          phone,
+          senderPhone: phone,
+          txNote: 'تفعيل مباشر من الإدارة',
+          refCode: 'REF' + Math.floor(1000 + Math.random() * 9000),
+          referredBy: referrerPhone,
+          balance: 0,
+          status: 'active',
+          activatedAt: now,
+          expiresAt: now + SUB_DAYS * DAY_MS,
+          commissionPaid: false
+        };
+        if (referrerPhone) {
+          const inviter = state.members.find(m => m.phone === referrerPhone);
+          if (inviter) {
+            inviter.balance = (Number(inviter.balance) || 0) + COMMISSION_AMOUNT;
+            newMember.commissionPaid = true;
+          }
+        }
+        state.members.unshift(newMember);
+      }
+
+      saveState();
+      document.getElementById('adminQuickAddMemberForm').reset();
+      showToast('تم تسجيل وتفعيل اشتراك ' + name + ' بنجاح لمدة 30 يوماً');
+      renderApp();
+    }
+
+    function renderAdminNotificationsBanner(adminInfo) {
+      const box = document.getElementById('adminLiveNotificationsBox');
+      if (!box) return;
+      if (!adminInfo || !adminInfo.perms.members) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const pendingMembers = state.members.filter(m => m.status === 'pending');
+      const notifSupported = ('Notification' in window);
+      const notifGranted = notifSupported && Notification.permission === 'granted';
+
+      if (pendingMembers.length === 0) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="card" style="padding:12px 16px; background:#f8fafc; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="font-size:0.86rem; color:var(--muted);">
+              🔔 <strong>إشعارات طلبات الاشتراك:</strong> لا توجد طلبات جديدة معلقة حالياً.
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${notifSupported && !notifGranted ? `<button type="button" class="btn btn-outline btn-sm" onclick="requestBrowserNotifPermission()">تفعيل تنبيهات الموبايل الصوتية</button>` : `<span class="pill pill-success">التنبيهات مفعّلة</span>`}
+              <button type="button" class="btn btn-primary btn-sm" onclick="goToPendingRequestsTab()">+ تفعيل مشترك يدوياً</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="admin-notif-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="pill pill-danger">إشعار عاجل • ${pendingMembers.length} طلب بانتظار الموافقة</span>
+              <h3 style="font-weight:800; font-size:1.05rem; color:#92400e; margin-top:4px;">
+                🔔 يوجد مشتركون جدد يطلبون الموافقة على تفعيل الاشتراك
+              </h3>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${notifSupported && !notifGranted ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="requestBrowserNotifPermission()">تفعيل صوت وإشعار الموبايل</button>` : ''}
+              <button type="button" class="btn btn-accent btn-sm" onclick="goToPendingRequestsTab()">عرض كل الطلبات</button>
+            </div>
+          </div>
+
+          ${pendingMembers.map(m => `
+            <div class="pending-request-card">
+              <div>
+                <div style="font-weight:800; font-size:0.95rem; color:#111827;">
+                  ${escapeHtml(m.name)} — <span dir="ltr">${escapeHtml(m.phone)}</span>
+                </div>
+                <div style="font-size:0.82rem; color:#4b5563; margin-top:2px;">
+                  محوّل من: <strong>${escapeHtml(m.senderPhone || '—')}</strong> • ملاحظة: ${escapeHtml(m.txNote || 'لا يوجد')}
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                ${m.screenshotDataUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick='openScreenshotModal(${JSON.stringify(m.screenshotDataUrl)}, ${JSON.stringify(m.name)})'>معاينة التحويل</button>` : ''}
+                <button type="button" class="btn btn-success btn-sm" onclick="approveMemberSubscription('${m.phone}')">
+                  ✓ موافقة وتفعيل الدخول
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="rejectMemberSubscription('${m.phone}')">
+                  ✕ رفض
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // مزامنة تلقائية فورية بين التبويبات وتحديث الإشعارات كل 3 ثوانٍ
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const updated = JSON.parse(e.newValue);
+          const currentAdmin = state.activeAdminSession;
+          const currentUser = state.currentUserPhone;
+          state = {
+            ...state,
+            ...updated,
+            activeAdminSession: currentAdmin,
+            currentUserPhone: currentUser
+          };
+          checkForNewPendingRequests(true);
+          renderApp();
+        } catch (err) {}
+      }
+    });
+
+    setInterval(function() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const latest = JSON.parse(raw);
+          if (latest && Array.isArray(latest.members)) {
+            const currentAdmin = state.activeAdminSession;
+            const currentUser = state.currentUserPhone;
+            state.members = latest.members;
+            state.withdrawals = latest.withdrawals || state.withdrawals;
+            state.messages = latest.messages || state.messages;
+            state.activeAdminSession = currentAdmin;
+            state.currentUserPhone = currentUser;
+            checkForNewPendingRequests(true);
+            if (getActiveAdminInfo()) {
+              renderAdminNotificationsBanner(getActiveAdminInfo());
+              const pendingCount = state.members.filter(m => m.status === 'pending').length;
+              const statEl = document.getElementById('admStatPending');
+              if (statEl) statEl.textContent = pendingCount;
+            }
+          }
+        }
+      } catch (e) {}
+    }, 3000);
+
+    renderApp();
+      if (openModalNow) {
+        openAdminLoginModal();
+      }
+    }
+
+    function checkSecretAdminHash() {
+      if (window.location.hash === '#admin-5063171') {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
+        revealTopAdminAccess(true);
+      }
+    }
+
+    function registerSecretBrandTap(targetEl) {
+      if (!targetEl || targetEl.__secretBound) return;
+      targetEl.__secretBound = true;
+      targetEl.style.cursor = 'pointer';
+      targetEl.style.webkitUserSelect = 'none';
+      targetEl.style.userSelect = 'none';
+
+      let lastTapTime = 0;
+      let longPressTimer = null;
+      let longPressTriggered = false;
+
+      const startLongPress = function() {
+        longPressTriggered = false;
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function() {
+          longPressTriggered = true;
+          __brandTapCount = 0;
+          revealTopAdminAccess(true);
+        }, 550);
+      };
+
+      const cancelLongPress = function() {
+        clearTimeout(longPressTimer);
+      };
+
+      const onTap = function(ev) {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          return;
+        }
+        const now = Date.now();
+        if (now - lastTapTime < 450) {
+          return;
+        }
+        lastTapTime = now;
+        __brandTapCount++;
+        clearTimeout(__brandTapTimer);
+        __brandTapTimer = setTimeout(() => { __brandTapCount = 0; }, 1700);
+        if (__brandTapCount >= 3) {
+          __brandTapCount = 0;
+          revealTopAdminAccess(true);
+        }
+      };
+
+      targetEl.addEventListener('mousedown', startLongPress);
+      targetEl.addEventListener('mouseup', cancelLongPress);
+      targetEl.addEventListener('mouseleave', cancelLongPress);
+      targetEl.addEventListener('touchstart', startLongPress, { passive: true });
+      targetEl.addEventListener('touchmove', cancelLongPress, { passive: true });
+      targetEl.addEventListener('touchend', function(ev) {
+        cancelLongPress();
+        if (!longPressTriggered) {
+          onTap(ev);
+        } else {
+          longPressTriggered = false;
+        }
+      });
+      targetEl.addEventListener('click', onTap);
+    }
+
+    (function initSecretTriggers() {
+      const brandEl = document.querySelector('.brand');
+      if (brandEl) registerSecretBrandTap(brandEl);
+      const headerInner = document.querySelector('.header-inner');
+      if (headerInner) {
+        headerInner.addEventListener('click', function(e) {
+          if (e.target && e.target.closest('.brand')) {
+            // handled
+          }
+        });
+      }
+    })();
+
+    window.addEventListener('hashchange', checkSecretAdminHash);
+
+    window.addEventListener('keydown', function(e) {
+      if ((e.altKey && (e.key === 'a' || e.key === 'A')) || (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a'))) {
+        e.preventDefault();
+        revealTopAdminAccess(true);
+      }
+    });
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.remove('show');
+      document.getElementById('adminLoginForm').reset();
+    }
+
+    function normalizeDigitsAndSpaces(str) {
+      return String(str || '')
+        .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1632 + 48))
+        .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 1776 + 48))
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    function openAdminDashboardDirectly() {
+      state.activeAdminSession = { type: 'super' };
+      const hasPending = state.members.some(m => m.status === 'pending');
+      state.activeAdminTab = hasPending ? 'members' : 'jobs';
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+      const paywallEl = document.getElementById('paywallSection');
+      const memberEl = document.getElementById('memberSection');
+      const adminEl = document.getElementById('adminSection');
+      if (paywallEl) paywallEl.classList.add('hidden');
+      if (memberEl) memberEl.classList.add('hidden');
+      if (adminEl) {
+        adminEl.classList.remove('hidden');
+        adminEl.style.display = 'block';
+      }
+      try {
+        renderApp();
+      } catch (_) {
+        const adminInfo = {
+          name: 'المدير العام',
+          isSuper: true,
+          perms: { jobs: true, members: true, messages: true, settings: true }
+        };
+        try { renderAdminView(adminInfo); } catch (__) {}
+      }
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+      showToast('تم فتح لوحة الإدارة بنجاح');
+    }
+
+    function handleStandaloneAdminLogin(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const inputEl = document.getElementById('standaloneAdminPass');
+      const pass = normalizeDigitsAndSpaces(inputEl ? inputEl.value : '');
+      const expectedPass = normalizeDigitsAndSpaces((state.settings && state.settings.adminPassword) || '5063171');
+      if (pass === expectedPass || pass === '5063171') {
+        if (inputEl) inputEl.value = '';
+        openAdminDashboardDirectly();
+        return;
+      }
+      showToast('كلمة دخول الإدارة غير صحيحة');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('adminLoginPhone').value.trim();
+      const pass = document.getElementById('adminLoginPass').value.trim();
+
+      if (!phone) {
+        if (pass === state.settings.adminPassword) {
+          state.activeAdminSession = { type: 'super' };
+          const info = getActiveAdminInfo();
+          state.activeAdminTab = info.perms.jobs ? 'jobs' : (info.perms.members ? 'members' : 'messages');
+          saveState();
+          closeAdminLoginModal();
+          showToast('تم الدخول إلى لوحة الإدارة');
+          renderApp();
+          return;
+        }
+        showToast('كلمة مرور الإدارة غير صحيحة');
+        return;
+      }
+
+      const matchedSub = state.subAdmins.find(a => a.phone === phone && a.password === pass);
+      if (matchedSub) {
+        state.activeAdminSession = { type: 'sub', id: matchedSub.id };
+        state.activeAdminTab = matchedSub.perms.jobs ? 'jobs' : (matchedSub.perms.members ? 'members' : 'messages');
+        saveState();
+        closeAdminLoginModal();
+        showToast('مرحباً ' + matchedSub.name);
+        renderApp();
+        return;
+      }
+
+      showToast('بيانات دخول الأدمن غير صحيحة');
+    }
+
+    function logoutAdmin() {
+      state.activeAdminSession = null;
+      saveState();
+      showToast('تم تسجيل الخروج من لوحة الإدارة');
+      renderApp();
+    }
+
+    function resetCurrentUserSession() {
+      state.currentUserPhone = null;
+      saveState();
+      renderApp();
+    }
+
+    let pendingScreenshotDataUrl = '';
+    let pendingScreenshotName = '';
+
+    function handleScreenshotFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        clearScreenshotInput();
+        return;
+      }
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة فقط');
+        clearScreenshotInput();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingScreenshotDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          pendingScreenshotName = file.name;
+          const wrap = document.getElementById('subScreenshotPreviewWrap');
+          const preview = document.getElementById('subScreenshotPreviewImg');
+          preview.src = pendingScreenshotDataUrl;
+          wrap.classList.remove('hidden');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearScreenshotInput() {
+      pendingScreenshotDataUrl = '';
+      pendingScreenshotName = '';
+      const input = document.getElementById('subScreenshotInput');
+      if (input) input.value = '';
+      const wrap = document.getElementById('subScreenshotPreviewWrap');
+      const preview = document.getElementById('subScreenshotPreviewImg');
+      if (preview) preview.src = '';
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function openScreenshotModal(dataUrl, memberName) {
+      if (!dataUrl) {
+        showToast('لا يوجد سكرين شوت مرفق لهذا الطلب');
+        return;
+      }
+      let modal = document.getElementById('screenshotViewModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'screenshotViewModal';
+        modal.className = 'modal-backdrop';
+        modal.innerHTML = `
+          <div class="modal-box" style="max-width:560px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 id="screenshotModalTitle" style="font-weight:800; font-size:1.05rem;">سكرين شوت التحويل</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeScreenshotModal()">إغلاق</button>
+            </div>
+            <div style="text-align:center; background:#f9fafb; border:1px solid var(--border); border-radius:12px; padding:10px;">
+              <img id="screenshotModalImg" src="" alt="سكرين شوت التحويل" style="max-width:100%; max-height:70vh; border-radius:8px; object-fit:contain;" />
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('screenshotModalTitle').textContent = 'سكرين شوت التحويل — ' + (memberName || '');
+      document.getElementById('screenshotModalImg').src = dataUrl;
+      modal.classList.add('show');
+    }
+
+    function closeScreenshotModal() {
+      const modal = document.getElementById('screenshotViewModal');
+      if (modal) modal.classList.remove('show');
+    }
+
+    function handleSubscriptionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('subName').value.trim();
+      const phone = document.getElementById('subPhone').value.trim();
+      const senderPhone = document.getElementById('subSenderPhone').value.trim();
+      const refCodeInput = document.getElementById('subRefCode').value.trim().toUpperCase();
+      const txNote = document.getElementById('subTxNote').value.trim();
+
+      if (!pendingScreenshotDataUrl) {
+        showToast('يرجى إرفاق سكرين شوت التحويل أولاً');
+        return;
+      }
+
+      let referrerPhone = null;
+      if (refCodeInput) {
+        const refOwner = state.members.find(m => m.refCode.toUpperCase() === refCodeInput);
+        if (refOwner && refOwner.phone !== phone) {
+          referrerPhone = refOwner.phone;
+        }
+      }
+
+      const existingIdx = state.members.findIndex(m => m.phone === phone);
+      if (existingIdx >= 0) {
+        const prev = state.members[existingIdx];
+        state.members[existingIdx] = {
+          ...prev,
+          name,
+          senderPhone,
+          txNote,
+          screenshotDataUrl: pendingScreenshotDataUrl,
+          screenshotName: pendingScreenshotName,
+          referredBy: prev.referredBy || referrerPhone,
+          status: 'pending',
+          commissionPaid: false
+        };
+      } else {
+        state.members.push({
+          id: 'MEM-' + Math.floor(1000 + Math.random() * 9000),
+          name,
+          phone,
+          senderPhone,
+          txNote,
+          screenshotDataUrl: pendingScreenshotDataUrl,
+          screenshotName: pendingScreenshotName,
+          refCode: 'REF' + Math.floor(1000 + Math.random() * 9000),
+          referredBy: referrerPhone,
+          balance: 0,
+          status: 'pending',
+          activatedAt: null,
+          expiresAt: null,
+          commissionPaid: false
+        });
+      }
+
+      state.currentUserPhone = phone;
+      saveState();
+      checkForNewPendingRequests(true);
+      document.getElementById('subscriptionForm').reset();
+      clearScreenshotInput();
+      showToast('تم إرسال طلب الاشتراك وسكرين شوت التحويل للمراجعة');
+      renderApp();
+    }
+
+    function approveMemberSubscription(phone) {
+      const mem = state.members.find(m => m.phone === phone);
+      if (!mem) return;
+
+      const now = Date.now();
+      mem.status = 'active';
+      mem.activatedAt = now;
+      mem.expiresAt = now + SUB_DAYS * DAY_MS;
+
+      // Direct single-level commission (50% = 25 EGP)
+      if (!mem.commissionPaid && mem.referredBy) {
+        const inviter = state.members.find(m => m.phone === mem.referredBy);
+        if (inviter) {
+          inviter.balance = (Number(inviter.balance) || 0) + COMMISSION_AMOUNT;
+          mem.commissionPaid = true;
+        }
+      }
+
+      saveState();
+      showToast('تم تفعيل اشتراك ' + mem.name + ' لمدة 30 يوماً');
+      renderApp();
+    }
+
+    function rejectMemberSubscription(phone) {
+      const mem = state.members.find(m => m.phone === phone);
+      if (!mem) return;
+      mem.status = 'expired';
+      saveState();
+      showToast('تم رفض طلب الاشتراك');
+      renderApp();
+    }
+
+    function simulateMonthPass() {
+      const now = Date.now();
+      state.members.forEach(m => {
+        if (m.status === 'active') {
+          m.expiresAt = now - 1000;
+          m.status = 'expired';
+        }
+      });
+      saveState();
+      showToast('تمت محاكاة مرور 30 يوماً وانتهاء الاشتراكات النشطة');
+      renderApp();
+    }
+
+    function switchMemberTab(tab) {
+      state.activeMemberTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function renderJobsList() {
+      const search = (document.getElementById('jobSearchInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('jobCategoryFilter')?.value || 'ALL';
+      const city = document.getElementById('jobCityFilter')?.value || 'ALL';
+      const container = document.getElementById('jobsFeedContainer');
+      if (!container) return;
+
+      const filtered = state.jobs.filter(j => {
+        const matchesSearch =
+          !search ||
+          j.title.toLowerCase().includes(search) ||
+          j.company.toLowerCase().includes(search) ||
+          j.description.toLowerCase().includes(search);
+        const matchesCat = cat === 'ALL' || j.category === cat;
+        const matchesCity = city === 'ALL' || j.city === city;
+        return matchesSearch && matchesCat && matchesCity;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">لا توجد وظائف مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(j => {
+        const cleanPhone = (j.contact || '').replace(/[^0-9]/g, '');
+        const waPhone = cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone;
+        return `
+          <div class="job-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="pill pill-info">${escapeHtml(j.category)}</span>
+              <span class="pill pill-success">${escapeHtml(j.salary)}</span>
+            </div>
+            <div class="job-title">${escapeHtml(j.title)}</div>
+            <div class="job-meta">
+              <span>الشركة: <strong>${escapeHtml(j.company)}</strong></span>
+              <span>•</span>
+              <span>المحافظة: <strong>${escapeHtml(j.city)}</strong></span>
+            </div>
+            <p style="font-size:0.88rem; color:#374151; margin-bottom:12px;">${escapeHtml(j.description)}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:10px;">
+              <span style="font-size:0.85rem; font-weight:700;">للتقديم: ${escapeHtml(j.contact)}</span>
+              <div style="display:flex; gap:6px;">
+                ${cleanPhone ? `<a class="btn btn-primary btn-sm" href="tel:${cleanPhone}">اتصال</a>` : ''}
+                ${waPhone ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPhone}">واتساب</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fillMaxWithdraw() {
+      const mem = getCurrentMember();
+      if (!mem) return;
+      document.getElementById('withdrawAmount').value = mem.balance || 0;
+    }
+
+    function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      const mem = getCurrentMember();
+      if (!mem) return;
+
+      const method = document.getElementById('withdrawMethod').value;
+      const walletNum = document.getElementById('withdrawWalletNum').value.trim();
+      const amount = parseInt(document.getElementById('withdrawAmount').value, 10);
+
+      if (!amount || amount <= 0) {
+        showToast('أدخل مبلغاً صحيحاً');
+        return;
+      }
+      if (amount > (Number(mem.balance) || 0)) {
+        showToast('الرصيد المتاح غير كافٍ');
+        return;
+      }
+
+      mem.balance = Number(mem.balance) - amount;
+      state.withdrawals.unshift({
+        id: 'WDR-' + Math.floor(1000 + Math.random() * 9000),
+        memberPhone: mem.phone,
+        memberName: mem.name,
+        method,
+        walletNum,
+        amount,
+        status: 'pending', // 'pending' | 'paid' | 'rejected'
+        rejectReason: '',
+        createdAt: Date.now()
+      });
+
+      saveState();
+      document.getElementById('withdrawForm').reset();
+      showToast('تم إرسال طلب السحب وخصم المبلغ مؤقتاً للمراجعة');
+      renderApp();
+    }
+
+    function markWithdrawalPaid(wId) {
+      const w = state.withdrawals.find(item => item.id === wId);
+      if (!w) return;
+      w.status = 'paid';
+      saveState();
+      showToast('تم تأكيد تحويل أرباح ' + w.memberName);
+      renderApp();
+    }
+
+    function rejectWithdrawal(wId) {
+      const w = state.withdrawals.find(item => item.id === wId);
+      if (!w) return;
+      const reason = prompt('سبب الرفض (اختياري):', 'بيانات المحفظة غير مطابقة') || 'تم رفض الطلب';
+      w.status = 'rejected';
+      w.rejectReason = reason;
+
+      const mem = state.members.find(m => m.phone === w.memberPhone);
+      if (mem) {
+        mem.balance = (Number(mem.balance) || 0) + Number(w.amount);
+      }
+
+      saveState();
+      showToast('تم رفض الطلب وإعادة المبلغ لرصيد المشترك');
+      renderApp();
+    }
+
+    function handleMemberMessageSubmit(e) {
+      e.preventDefault();
+      const mem = getCurrentMember();
+      if (!mem) return;
+      const text = document.getElementById('memberMsgText').value.trim();
+      if (!text) return;
+
+      state.messages.unshift({
+        id: 'MSG-' + Date.now(),
+        memberPhone: mem.phone,
+        memberName: mem.name,
+        text,
+        reply: '',
+        createdAt: Date.now()
+      });
+
+      saveState();
+      document.getElementById('memberMsgForm').reset();
+      showToast('تم إرسال رسالتك للإدارة');
+      renderApp();
+    }
+
+    function replyToMessage(msgId) {
+      const input = document.getElementById('replyInput_' + msgId);
+      if (!input) return;
+      const replyText = input.value.trim();
+      if (!replyText) return;
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg) return;
+      msg.reply = replyText;
+      saveState();
+      showToast('تم إرسال الرد');
+      renderApp();
+    }
+
+    function applyJobTemplate(type) {
+      if (type === 'cs') {
+        document.getElementById('jobTitleInput').value = 'ممثل خدمة عملاء هاتفي';
+        document.getElementById('jobCompanyInput').value = 'شركة خدمات العملاء المصرية';
+        document.getElementById('jobSalaryInput').value = '7,500 جنيه';
+        document.getElementById('jobCategoryInput').value = 'خدمة عملاء';
+        document.getElementById('jobCityInput').value = 'القاهرة';
+        document.getElementById('jobContactInput').value = '01012345678';
+        document.getElementById('jobDescInput').value = 'مواعيد عمل 8 ساعات، تأمينات، وحوافز أداء شهرية.';
+      } else if (type === 'sales') {
+        document.getElementById('jobTitleInput').value = 'مندوب مبيعات خارجي وداخلي';
+        document.getElementById('jobCompanyInput').value = 'مؤسسة الدلتا التجارية';
+        document.getElementById('jobSalaryInput').value = '6,000 جنيه + عمولة';
+        document.getElementById('jobCategoryInput').value = 'مبيعات';
+        document.getElementById('jobCityInput').value = 'الإسكندرية';
+        document.getElementById('jobContactInput').value = '01298765432';
+        document.getElementById('jobDescInput').value = 'متابعة العملاء وتنفيذ طلبات التوريد، عمولات مجزية على المبيعات.';
+      } else if (type === 'remote') {
+        document.getElementById('jobTitleInput').value = 'منسق محتوى وخدمة عملاء أونلاين';
+        document.getElementById('jobCompanyInput').value = 'استوديو رقمي';
+        document.getElementById('jobSalaryInput').value = '6,500 جنيه';
+        document.getElementById('jobCategoryInput').value = 'عمل عن بُعد';
+        document.getElementById('jobCityInput').value = 'عن بُعد';
+        document.getElementById('jobContactInput').value = '01155667788';
+        document.getElementById('jobDescInput').value = 'عمل من المنزل عبر الإنترنت مع إنترنت مستقر ومتابعة يومية.';
+      }
+      showToast('تم تعبئة القالب');
+    }
+
+    function parseQuickPaste() {
+      const raw = document.getElementById('quickPasteInput').value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines[0]) document.getElementById('jobTitleInput').value = lines[0];
+      const phoneMatch = raw.match(/01[0125][0-9]{8}/);
+      if (phoneMatch) document.getElementById('jobContactInput').value = phoneMatch[0];
+      document.getElementById('jobDescInput').value = raw;
+      showToast('تم استخراج البيانات من النص');
+    }
+
+    function handleAddJob(e) {
+      e.preventDefault();
+      const job = {
+        id: 'JOB-' + Date.now(),
+        title: document.getElementById('jobTitleInput').value.trim(),
+        company: document.getElementById('jobCompanyInput').value.trim(),
+        salary: document.getElementById('jobSalaryInput').value.trim(),
+        category: document.getElementById('jobCategoryInput').value,
+        city: document.getElementById('jobCityInput').value,
+        contact: document.getElementById('jobContactInput').value.trim(),
+        description: document.getElementById('jobDescInput').value.trim()
+      };
+      state.jobs.unshift(job);
+      saveState();
+      document.getElementById('addJobForm').reset();
+      showToast('تم نشر الوظيفة بنجاح');
+      renderApp();
+    }
+
+    function deleteJob(jobId) {
+      state.jobs = state.jobs.filter(j => j.id !== jobId);
+      saveState();
+      showToast('تم حذف الوظيفة');
+      renderApp();
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const num = document.getElementById('cfgOrangeNumber').value.trim();
+      const price = parseInt(document.getElementById('cfgSubPrice').value, 10) || 50;
+      const boostInput = document.getElementById('cfgActiveBoost');
+      const boost = boostInput ? (parseInt(boostInput.value, 10) || 0) : (Number(state.settings.activeMembersBoost) || 499);
+      if (!num) return;
+      state.settings.orangeNumber = num;
+      state.settings.subPrice = price;
+      state.settings.activeMembersBoost = boost;
+      saveState();
+      showToast('تم حفظ إعدادات التحويل والاشتراك');
+      renderApp();
+    }
+
+    function handleAddSubAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById('subAdminName').value.trim();
+      const phone = document.getElementById('subAdminPhone').value.trim();
+      const password = document.getElementById('subAdminPass').value.trim();
+      const perms = {
+        jobs: document.getElementById('permJobs').checked,
+        members: document.getElementById('permMembers').checked,
+        messages: document.getElementById('permMessages').checked
+      };
+
+      state.subAdmins.push({
+        id: 'SUBADM-' + Date.now(),
+        name,
+        phone,
+        password,
+        perms
+      });
+      saveState();
+      document.getElementById('addSubAdminForm').reset();
+      document.getElementById('permJobs').checked = true;
+      document.getElementById('permMembers').checked = true;
+      document.getElementById('permMessages').checked = true;
+      showToast('تم إضافة الأدمن الجديد');
+      renderApp();
+    }
+
+    function removeSubAdmin(id) {
+      state.subAdmins = state.subAdmins.filter(a => a.id !== id);
+      saveState();
+      showToast('تم حذف الأدمن');
+      renderApp();
+    }
+
+    function switchAdminTab(tab) {
+      state.activeAdminTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderApp() {
+      syncExpirations();
+
+      document.getElementById('displayOrangeNumber').textContent = state.settings.orangeNumber;
+      document.getElementById('paywallPriceLabel').textContent = state.settings.subPrice;
+
+      const adminInfo = getActiveAdminInfo();
+      const headerActions = document.getElementById('headerActions');
+
+      if (adminInfo) {
+        const pendingBadgeCount = state.members.filter(m => m.status === 'pending').length;
+        headerActions.innerHTML = `
+          ${adminInfo.perms.members ? `
+            <button type="button" class="notif-bell-btn" onclick="goToPendingRequestsTab()" title="طلبات الاشتراك المعلقة">
+              🔔 الإشعارات <span class="notif-badge-count">${pendingBadgeCount}</span>
+            </button>
+          ` : ''}
+          <span class="pill pill-info">${escapeHtml(adminInfo.name)}</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
+        `;
+        document.getElementById('paywallSection').classList.add('hidden');
+        document.getElementById('memberSection').classList.add('hidden');
+        document.getElementById('adminSection').classList.remove('hidden');
+        renderAdminView(adminInfo);
+        return;
+      }
+
+      document.getElementById('adminSection').classList.add('hidden');
+
+      const currentMem = getCurrentMember();
+      if (currentMem && currentMem.status === 'active') {
+        headerActions.innerHTML = `
+          <span class="pill pill-success">اشتراك نشط</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentUserSession()">تغيير الحساب</button>
+        `;
+        document.getElementById('paywallSection').classList.add('hidden');
+        document.getElementById('memberSection').classList.remove('hidden');
+        renderMemberView(currentMem);
+      } else {
+        headerActions.innerHTML = window.__showTopAdminBtn
+          ? `<button type="button" class="btn btn-primary btn-sm" onclick="openAdminLoginModal()">دخول الإدارة</button>`
+          : ``;
+        document.getElementById('memberSection').classList.add('hidden');
+        document.getElementById('paywallSection').classList.remove('hidden');
+        const pendingTotal = state.members.filter(m => m.status === 'pending').length;
+        const adminBoxBadge = document.querySelector('#standaloneAdminAccessBox span.pill-info, #standaloneAdminAccessBox span.pill-danger');
+        if (adminBoxBadge) {
+          adminBoxBadge.innerHTML = pendingTotal > 0
+            ? `🔔 يوجد ${pendingTotal} طلب اشتراك بانتظار موافقتك`
+            : `بند مستقل`;
+          adminBoxBadge.className = pendingTotal > 0 ? 'pill pill-danger' : 'pill pill-info';
+        }
+
+        const pendingNotice = document.getElementById('pendingNotice');
+        const pendingDetails = document.getElementById('pendingDetails');
+        if (currentMem) {
+          pendingNotice.classList.remove('hidden');
+          const statusMsg = currentMem.status === 'expired'
+            ? 'انتهت مدة اشتراكك الشهري (30 يوماً). أعد التحويل وأرسل الطلب لتجديد الدخول.'
+            : `الاسم: ${currentMem.name} (${currentMem.phone}) — بانتظار تأكيد الإدارة للتحويل.`;
+          pendingDetails.textContent = statusMsg;
+          document.getElementById('subName').value = currentMem.name;
+          document.getElementById('subPhone').value = currentMem.phone;
+          document.getElementById('subSenderPhone').value = currentMem.senderPhone || '';
+        } else {
+          pendingNotice.classList.add('hidden');
+        }
+      }
+    }
+
+    function openExistingMemberProfile() {
+      syncExpirations();
+      const input = document.getElementById('existingMemberPhoneInput');
+      const phone = (input ? input.value : '').trim();
+      if (!phone) {
+        showToast('من فضلك أدخل رقم موبايل المشترك');
+        return;
+      }
+      const found = state.members.find(m => m.phone === phone);
+      if (!found) {
+        showToast('لا يوجد حساب مسجل بهذا الرقم بعد');
+        return;
+      }
+      state.currentUserPhone = found.phone;
+      saveState();
+      if (found.status === 'active') {
+        showToast('تم فتح ملفك الشخصي مجاناً حتى موعد التجديد');
+      } else if (found.status === 'pending') {
+        showToast('طلب اشتراكك قيد المراجعة حالياً');
+      } else {
+        showToast('مدة اشتراكك انتهت — يمكنك تجديد الاشتراك الآن');
+      }
+      renderApp();
+    }
+
+    function renderMemberView(mem) {
+      document.getElementById('memberGreeting').textContent = mem.name + ' (' + mem.phone + ')';
+      const daysLeft = Math.max(0, Math.ceil(((mem.expiresAt || Date.now()) - Date.now()) / DAY_MS));
+      document.getElementById('memberExpiryInfo').textContent =
+        `تاريخ التفعيل: ${formatDate(mem.activatedAt)} • ينتهي في: ${formatDate(mem.expiresAt)} (${daysLeft} يوم متبقي)`;
+      document.getElementById('memberRefCode').textContent = mem.refCode;
+
+      document.getElementById('profilePhoneVal').textContent = mem.phone;
+      document.getElementById('profileRefVal').textContent = mem.refCode;
+      document.getElementById('profileBalanceVal').textContent = (Number(mem.balance) || 0) + ' جنيه';
+      document.getElementById('profileStatusVal').textContent = 'نشط ومفتوح مجاناً (' + daysLeft + ' يوم متبقي)';
+      document.getElementById('profileActivatedVal').textContent = formatDate(mem.activatedAt);
+      document.getElementById('profileRenewalVal').textContent = formatDate(mem.expiresAt);
+
+      const tab = state.activeMemberTab || 'jobs';
+      document.getElementById('tabBtnJobs').classList.toggle('active', tab === 'jobs');
+      document.getElementById('tabBtnWallet').classList.toggle('active', tab === 'wallet');
+      document.getElementById('tabBtnSupport').classList.toggle('active', tab === 'support');
+
+      document.getElementById('memberTabJobs').classList.toggle('hidden', tab !== 'jobs');
+      document.getElementById('memberTabWallet').classList.toggle('hidden', tab !== 'wallet');
+      document.getElementById('memberTabSupport').classList.toggle('hidden', tab !== 'support');
+
+      if (tab === 'jobs') {
+        renderJobsList();
+      } else if (tab === 'wallet') {
+        const refsCount = state.members.filter(m => m.referredBy === mem.phone && m.status === 'active').length;
+        document.getElementById('walletBalanceVal').textContent = (Number(mem.balance) || 0) + ' جنيه';
+        document.getElementById('walletRefsCount').textContent = refsCount;
+
+        const myWithdraws = state.withdrawals.filter(w => w.memberPhone === mem.phone);
+        const tbody = document.getElementById('memberWithdrawHistory');
+        if (myWithdraws.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted);">لا توجد طلبات سحب بعد.</td></tr>`;
+        } else {
+          tbody.innerHTML = myWithdraws.map(w => {
+            let badge = `<span class="pill pill-warning">قيد المراجعة</span>`;
+            if (w.status === 'paid') badge = `<span class="pill pill-success">تم التحويل</span>`;
+            if (w.status === 'rejected') badge = `<span class="pill pill-danger">مرفوض</span>`;
+            return `
+              <tr>
+                <td><strong>${w.amount} جنيه</strong></td>
+                <td>${escapeHtml(w.method)} — ${escapeHtml(w.walletNum)}</td>
+                <td>
+                  ${badge}
+                  ${w.status === 'rejected' && w.rejectReason ? `<div style="font-size:0.78rem; color:var(--danger); margin-top:2px;">${escapeHtml(w.rejectReason)}</div>` : ''}
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      } else if (tab === 'support') {
+        const myMsgs = state.messages.filter(m => m.memberPhone === mem.phone);
+        const listEl = document.getElementById('memberMessagesList');
+        if (myMsgs.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">لا توجد رسائل سابقة.</p>`;
+        } else {
+          listEl.innerHTML = myMsgs.map(m => `
+            <div class="msg-item">
+              <div style="font-size:0.78rem; color:var(--muted);">${formatDate(m.createdAt)}</div>
+              <div style="font-weight:700; margin-top:4px;">${escapeHtml(m.text)}</div>
+              ${m.reply ? `<div class="msg-reply"><strong>رد الإدارة:</strong> ${escapeHtml(m.reply)}</div>` : `<div style="font-size:0.8rem; color:var(--warning); margin-top:6px;">بانتظار رد الإدارة</div>`}
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function renderAdminView(adminInfo) {
+      renderAdminNotificationsBanner(adminInfo);
+      document.getElementById('adminTitle').textContent = 'لوحة التحكم — ' + adminInfo.name;
+      document.getElementById('adminRoleBadge').textContent = adminInfo.isSuper ? 'صلاحيات كاملة' : 'أدمن بصلاحيات محددة';
+
+      const realActiveCount = state.members.filter(m => m.status === 'active').length;
+      const activeBoost = Number(state.settings && state.settings.activeMembersBoost !== undefined ? state.settings.activeMembersBoost : 499) || 0;
+      const activeCount = realActiveCount + activeBoost;
+      const pendingCount = state.members.filter(m => m.status === 'pending').length;
+      const pendingWCount = state.withdrawals.filter(w => w.status === 'pending').length;
+
+      document.getElementById('admStatActive').textContent = activeCount;
+      document.getElementById('admStatPending').textContent = pendingCount;
+      document.getElementById('admStatWithdraws').textContent = pendingWCount;
+
+      const allowedTabs = [];
+      if (adminInfo.perms.jobs) allowedTabs.push({ id: 'jobs', label: 'الوظائف والإعلانات' });
+      if (adminInfo.perms.members) allowedTabs.push({ id: 'members', label: 'المشتركون والسحب' });
+      if (adminInfo.perms.messages) allowedTabs.push({ id: 'messages', label: 'الرسائل والدعم' });
+      if (adminInfo.perms.settings) allowedTabs.push({ id: 'settings', label: 'الإعدادات وفريق الأدمن' });
+
+      if (!allowedTabs.some(t => t.id === state.activeAdminTab)) {
+        state.activeAdminTab = allowedTabs[0] ? allowedTabs[0].id : 'jobs';
+      }
+
+      const tabsBar = document.getElementById('adminTabsBar');
+      tabsBar.innerHTML = allowedTabs.map(t => `
+        <button type="button" class="tab-btn ${state.activeAdminTab === t.id ? 'active' : ''}" onclick="switchAdminTab('${t.id}')">
+          ${t.label}
+        </button>
+      `).join('');
+
+      document.getElementById('adminTabJobs').classList.toggle('hidden', state.activeAdminTab !== 'jobs');
+      document.getElementById('adminTabMembers').classList.toggle('hidden', state.activeAdminTab !== 'members');
+      document.getElementById('adminTabMessages').classList.toggle('hidden', state.activeAdminTab !== 'messages');
+      document.getElementById('adminTabSettings').classList.toggle('hidden', state.activeAdminTab !== 'settings');
+
+      if (state.activeAdminTab === 'jobs') renderAdminJobs();
+      if (state.activeAdminTab === 'members') renderAdminMembersAndWithdrawals();
+      if (state.activeAdminTab === 'messages') renderAdminMessages();
+      if (state.activeAdminTab === 'settings') renderAdminSettings();
+    }
+
+    function renderAdminJobs() {
+      const container = document.getElementById('adminJobsList');
+      if (state.jobs.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);">لا توجد وظائف منشورة حالياً.</p>`;
+        return;
+      }
+      container.innerHTML = state.jobs.map(j => `
+        <div class="job-card" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div class="job-title" style="margin-bottom:2px;">${escapeHtml(j.title)}</div>
+              <div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(j.company)} • ${escapeHtml(j.city)} • ${escapeHtml(j.salary)}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMembersAndWithdrawals() {
+      const mBody = document.getElementById('adminMembersTable');
+      if (state.members.length === 0) {
+        mBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا يوجد مشتركون بعد.</td></tr>`;
+      } else {
+        mBody.innerHTML = state.members.map(m => {
+          let stBadge = `<span class="pill pill-warning">قيد المراجعة</span>`;
+          if (m.status === 'active') stBadge = `<span class="pill pill-success">نشط</span>`;
+          if (m.status === 'expired') stBadge = `<span class="pill pill-danger">منتهي</span>`;
+
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(m.name)}</strong><br/>
+                <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(m.phone)}</span>
+              </td>
+              <td style="font-size:0.8rem;">
+                من: ${escapeHtml(m.senderPhone || '—')}<br/>
+                ${escapeHtml(m.txNote || '')}
+                ${m.screenshotDataUrl ? `
+                  <div style="margin-top:6px; display:flex; align-items:center; gap:6px;">
+                    <img src="${m.screenshotDataUrl}" alt="سكرين شوت" style="width:42px; height:42px; object-fit:cover; border-radius:6px; border:1px solid var(--border); cursor:pointer;" onclick='openScreenshotModal(${JSON.stringify(m.screenshotDataUrl)}, ${JSON.stringify(m.name)})' />
+                    <button type="button" class="btn btn-outline btn-sm" onclick='openScreenshotModal(${JSON.stringify(m.screenshotDataUrl)}, ${JSON.stringify(m.name)})'>عرض السكرين شوت</button>
+                  </div>
+                ` : `<div style="color:var(--muted); margin-top:4px;">لا يوجد سكرين شوت</div>`}
+              </td>
+              <td style="font-size:0.8rem;">
+                كوده: <strong>${escapeHtml(m.refCode)}</strong><br/>
+                دعاه: ${escapeHtml(m.referredBy || 'مباشر')}<br/>
+                رصيده: <strong>${Number(m.balance) || 0} ج</strong>
+              </td>
+              <td style="font-size:0.8rem;">
+                ينتهي: ${formatDate(m.expiresAt)}
+              </td>
+              <td>${stBadge}</td>
+              <td>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-success btn-sm" onclick="approveMemberSubscription('${m.phone}')">
+                    تفعيل / تجديد 30 يوم
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="rejectMemberSubscription('${m.phone}')">
+                    رفض
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const wBody = document.getElementById('adminWithdrawTable');
+      if (state.withdrawals.length === 0) {
+        wBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات سحب حالياً.</td></tr>`;
+      } else {
+        wBody.innerHTML = state.withdrawals.map(w => {
+          let badge = `<span class="pill pill-warning">قيد المراجعة</span>`;
+          if (w.status === 'paid') badge = `<span class="pill pill-success">تم التحويل</span>`;
+          if (w.status === 'rejected') badge = `<span class="pill pill-danger">مرفوض</span>`;
+
+          return `
+            <tr>
+              <td><strong>${escapeHtml(w.memberName)}</strong><br/><span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(w.memberPhone)}</span></td>
+              <td><strong>${w.amount} جنيه</strong></td>
+              <td>
+                <div>${escapeHtml(w.method)}</div>
+                <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+                  <strong>${escapeHtml(w.walletNum)}</strong>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(w.walletNum)}', 'رقم المحفظة')">نسخ</button>
+                </div>
+              </td>
+              <td>${badge}</td>
+              <td>
+                ${w.status === 'pending' ? `
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-success btn-sm" onclick="markWithdrawalPaid('${w.id}')">تم التحويل</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="rejectWithdrawal('${w.id}')">رفض وإرجاع</button>
+                  </div>
+                ` : `<span style="font-size:0.8rem; color:var(--muted);">مكتمل الإجراء</span>`}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderAdminMessages() {
+      const container = document.getElementById('adminMessagesList');
+      if (state.messages.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);">لا توجد رسائل من المشتركين حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.messages.map(m => `
+        <div class="msg-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong>${escapeHtml(m.memberName)} (${escapeHtml(m.memberPhone)})</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">${formatDate(m.createdAt)}</span>
+          </div>
+          <p style="margin-top:6px;">${escapeHtml(m.text)}</p>
+          ${m.reply ? `<div class="msg-reply"><strong>الرد المرسل:</strong> ${escapeHtml(m.reply)}</div>` : ''}
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <input type="text" id="replyInput_${m.id}" value="${escapeHtml(m.reply || '')}" placeholder="اكتب رد الإدارة هنا..." style="flex:1; min-width:200px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="replyToMessage('${m.id}')">إرسال الرد</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminSettings() {
+      document.getElementById('cfgOrangeNumber').value = state.settings.orangeNumber;
+      document.getElementById('cfgSubPrice').value = state.settings.subPrice;
+      const boostEl = document.getElementById('cfgActiveBoost');
+      if (boostEl) boostEl.value = state.settings.activeMembersBoost !== undefined ? state.settings.activeMembersBoost : 499;
+
+      const listEl = document.getElementById('subAdminsList');
+      if (state.subAdmins.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">لم يتم إضافة أدمن فرعيين بعد.</p>`;
+        return;
+      }
+      listEl.innerHTML = state.subAdmins.map(a => {
+        const badges = [];
+        if (a.perms.jobs) badges.push('الوظائف');
+        if (a.perms.members) badges.push('المشتركون والسحب');
+        if (a.perms.messages) badges.push('الرسائل');
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:0.84rem;">
+            <div>
+              <strong>${escapeHtml(a.name)}</strong> (${escapeHtml(a.phone)}) — باسورد: <code>${escapeHtml(a.password)}</code>
+              <div style="color:var(--muted); font-size:0.78rem;">الصلاحيات: ${badges.join('، ') || 'لا يوجد'}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeSubAdmin('${a.id}')">حذف</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+
+    (function mergePresetJobs() {
+      const presetJobs = [{"id": "JOB-101", "title": "ممثل خدمة عملاء شات وواتساب (من المنزل)", "company": "مجموعة دلتا للخدمات الرقمية", "salary": "7,500 - 9,500 جنيه", "category": "خدمة عملاء", "city": "عن بُعد", "contact": "01023456701", "description": "الرد على استفسارات العملاء عبر الواتساب والشات وحل المشكلات البسيطة. متاح شيفتات صباحية ومسائية مع حوافز شهرية."}, {"id": "JOB-102", "title": "أخصائي مبيعات وتواصل مع العملاء", "company": "شركة الأفق للتجارة والتوزيع", "salary": "6,500 جنيه ثابت + عمولات", "category": "مبيعات", "city": "الإسكندرية", "contact": "01223456702", "description": "متابعة العملاء الحاليين وعرض المنتجات الجديدة وتحقيق أهداف البيع الشهرية. تدريب مدفوع من اليوم الأول."}, {"id": "JOB-103", "title": "سائق توصيل طلبات (موتوسيكل / سيارة)", "company": "سريع إكسبريس للّوجيستيات", "salary": "8,000 - 11,500 جنيه + بدل بنزين", "category": "توصيل وسائقين", "city": "الإسكندرية", "contact": "01123456703", "description": "توصيل الطلبات داخل مناطق الإسكندرية بدقة وسرعة. يُشترط رخصة قيادة سارية والتزام بالمواعيد."}, {"id": "JOB-104", "title": "محاسب مالي ومراجع حسابات مبتدئ", "company": "مكتب المحاسبة والمراجعة المتكاملة", "salary": "8,500 - 11,000 جنيه", "category": "إدارة وحسابات", "city": "القاهرة", "contact": "01023456704", "description": "تسجيل القيود اليومية ومراجعة الفواتير وإعداد التقارير الشهرية على Excel. يفضل خريجو التجارة وإدارة الأعمال."}, {"id": "JOB-105", "title": "خدمة عملاء ومبيعات هاتفية (فترة مسائية)", "company": "تلي سيرف مصر", "salary": "7,000 - 9,000 جنيه", "category": "خدمة عملاء", "city": "الجيزة", "contact": "01523456705", "description": "استقبال مكالمات العملاء وتوضيح تفاصيل العروض والخدمات من الساعة 4 عصراً حتى 12 منتصف الليل."}, {"id": "JOB-106", "title": "منسق مبيعات أونلاين ومتابعة طلبات", "company": "براند كابيتال للملابس الجاهزة", "salary": "6,000 - 8,000 جنيه + عمولة", "category": "مبيعات", "city": "الإسكندرية", "contact": "01223456706", "description": "تأكيد طلبات العملاء أونلاين وتنسيق الشحن ومتابعة التسليم مع شركات الشحن يومياً."}, {"id": "JOB-107", "title": "كاتب ومراجع محتوى تسويقي عن بُعد", "company": "وكالة رؤية لصناعة المحتوى", "salary": "6,500 - 8,500 جنيه", "category": "عمل عن بُعد", "city": "عن بُعد", "contact": "01023456707", "description": "كتابة وصياغة نصوص إعلانية ومنشورات جذابة باللغة العربية ومراجعة جودتها قبل النشر."}, {"id": "JOB-108", "title": "مسؤول إداري وموارد بشرية (HR Admin)", "company": "مجموعة البنيان الهندسية", "salary": "9,000 - 12,000 جنيه", "category": "إدارة وحسابات", "city": "القاهرة", "contact": "01123456708", "description": "متابعة ملفات الموظفين والحضور والانصراف وتنسيق المقابلات وإعداد التقارير الإدارية."}, {"id": "JOB-109", "title": "كابتن توصيل طلبات مطاعم ومتاجر", "company": "وصلني للتوصيل السريع", "salary": "7,500 - 10,500 جنيه", "category": "توصيل وسائقين", "city": "الجيزة", "contact": "01223456709", "description": "استلام الطلبات من المطاعم والمتاجر وتسليمها للعملاء في الجيزة والدقي والمهندسين."}, {"id": "JOB-110", "title": "مختص خدمة عملاء وتجربة مستخدم أونلاين", "company": "منصة سوقي الرقمي", "salary": "7,500 - 9,500 جنيه", "category": "خدمة عملاء", "city": "عن بُعد", "contact": "01023456710", "description": "متابعة شكاوى واقتراحات المستخدمين وتقديم حلول سريعة لضمان أعلى مستوى رضا للعملاء."}, {"id": "JOB-111", "title": "أخصائي مبيعات B2B وتطوير أعمال", "company": "شركة النخبة للحلول التجارية", "salary": "8,000 جنيه + عمولات مفتوحة", "category": "مبيعات", "city": "القاهرة", "contact": "01123456711", "description": "التواصل مع الشركات والأنشطة التجارية لعرض الخدمات والاتفاق على عقود التوريد."}, {"id": "JOB-112", "title": "مساعد إداري ومدخل بيانات (دوام كامل)", "company": "شركة الريادة للخدمات اللوجيستية", "salary": "6,000 - 7,500 جنيه", "category": "إدارة وحسابات", "city": "الإسكندرية", "contact": "01523456712", "description": "إدخال البيانات وتنظيم الملفات اليومية وإعداد كشوف المتابعة بدقة عالية."}];
+      if (!Array.isArray(state.jobs)) state.jobs = [];
+      const existingIds = new Set(state.jobs.map(j => j.id));
+      let added = false;
+      presetJobs.forEach(pj => {
+        if (!existingIds.has(pj.id)) {
+          state.jobs.push(pj);
+          added = true;
+        }
+      });
+      if (added) saveState();
+    })();
+
+    renderApp();
+    const bEl = document.querySelector('.brand');
+    if (bEl) registerSecretBrandTap(bEl);
+    checkSecretAdminHash();
+  </script>
+
+<script>
+(function addLocalFileSaveButton() {
+  window.downloadPlatformHtmlFile = function() {
+    try {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fursati-platform-saved.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      if (typeof showToast === 'function') showToast('جاري تحميل نسخة الملف على الموبايل');
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('تعذر التحميل التلقائي، استخدم مشاركة أو حفظ الصفحة');
+    }
+  };
+
+  const footer = document.querySelector('footer');
+  if (footer && !document.getElementById('saveHtmlFileBtn')) {
+    const btn = document.createElement('button');
+    btn.id = 'saveHtmlFileBtn';
+    btn.type = 'button';
+    btn.textContent = 'حفظ نسخة الملف (.html)';
+    btn.style.cssText = 'background:#1a56db;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-family:Cairo,sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;';
+    btn.onclick = window.downloadPlatformHtmlFile;
+    footer.insertBefore(btn, footer.firstChild);
+  }
+})();
+</script>
+
+<script>
+(function setupAudienceMobileDownload() {
+  window.downloadPlatformHtmlFile = function() {
+    try {
+      const clone = document.documentElement.cloneNode(true);
+      const adminInput = clone.querySelector('#standaloneAdminPass');
+      if (adminInput) adminInput.value = '';
+      const loginPassInput = clone.querySelector('#adminLoginPass');
+      if (loginPassInput) loginPassInput.value = '';
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fursati-platform-mobile.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1800);
+      if (typeof showToast === 'function') showToast('تم بدء تحميل ملف المنصة على الموبايل');
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('تعذر التحميل المباشر، جرّب حفظ الصفحة من قائمة المتصفح');
+    }
+  };
+
+  function injectAudienceButton() {
+    const paywall = document.getElementById('paywallSection');
+    if (paywall && !document.getElementById('audienceMobileDownloadBox')) {
+      const adminBox = document.getElementById('standaloneAdminAccessBox');
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = `
+        <div id="audienceMobileDownloadBox" style="max-width:640px; margin:16px auto 0; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-weight:800; font-size:0.95rem; color:#0f172a; margin-bottom:4px;">
+            حفظ نسخة من ملف المنصة على الموبايل
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+            اضغط الزر لتحميل نسخة ملف المنصة (.html) مباشرة إلى ذاكرة هاتفك والاحتفاظ بها.
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; padding:11px;" onclick="downloadPlatformHtmlFile()">
+            تحميل ملف المنصة على الموبايل
+          </button>
+        </div>
+      `;
+      const targetNode = wrapper.firstElementChild;
+      if (adminBox && adminBox.parentNode) {
+        adminBox.parentNode.insertBefore(targetNode, adminBox);
+      } else {
+        paywall.appendChild(targetNode);
+      }
+    }
+
+    const footer = document.querySelector('footer');
+    if (footer && !document.getElementById('saveHtmlFileBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'saveHtmlFileBtn';
+      btn.type = 'button';
+      btn.textContent = 'تحميل الملف على الموبايل';
+      btn.style.cssText = 'background:#1a56db;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-family:Cairo,sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;';
+      btn.onclick = window.downloadPlatformHtmlFile;
+      footer.insertBefore(btn, footer.firstChild);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectAudienceButton);
+  } else {
+    injectAudienceButton();
+  }
+})();
+</script>
+
+
+
+
+<script>
+(function ensurePlatformDownloadButton() {
+  window.downloadFursatiPlatform = function() {
+    try {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fursati-platform.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1800);
+      if (typeof showToast === 'function') showToast('تم بدء تحميل ملف المنصة إلى جهازك');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('تعذر التحميل المباشر، جرّب حفظ الصفحة من المتصفح');
+    }
+  };
+
+  function placeTopDownloadBtn() {
+    const headerActions = document.getElementById('headerActions');
+    if (headerActions && !document.getElementById('topDownloadPlatformBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'topDownloadPlatformBtn';
+      btn.type = 'button';
+      btn.className = 'btn btn-accent btn-sm';
+      btn.innerHTML = '⬇ تحميل المنصة';
+      btn.onclick = window.downloadFursatiPlatform;
+      headerActions.insertBefore(btn, headerActions.firstChild);
+    }
+  }
+
+  const origRenderApp = window.renderApp;
+  if (typeof origRenderApp === 'function') {
+    window.renderApp = function() {
+      origRenderApp.apply(this, arguments);
+      placeTopDownloadBtn();
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', placeTopDownloadBtn);
+  } else {
+    placeTopDownloadBtn();
+  }
+})();
+</script>
+
+</body></html>
